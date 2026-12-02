@@ -1,0 +1,90 @@
+{
+  "base": "http://127.0.0.1:8000",
+  "routes": {
+    "/": 200,
+    "/menu/": 200,
+    "/menu/coffee/": 200,
+    "/product/iced-caramel-latte/": 200,
+    "/story/": 200,
+    "/gallery/": 200,
+    "/contact/": 200,
+    "/menu/beverages/": 200,
+    "/menu/desserts/": 200,
+    "/menu/food/": 200,
+    "/product/cappuccino/": 200,
+    "/product/espresso/": 200,
+    "/product/berry-hibiscus-cooler/": 200,
+    "/product/lemon-mint-soda/": 200,
+    "/product/chocolate-layer-cake/": 200,
+    "/product/butter-croissant/": 200,
+    "/product/roast-chicken-croissant/": 200,
+    "/product/sourdough-grilled-cheese/": 200
+  },
+  "widths": {
+    "360": 7,
+    "375": 7,
+    "390": 7,
+    "414": 7,
+    "430": 7
+  },
+  "images": {
+    "primaryProducts": 9,
+    "secondary": 1,
+    "ingredients": 4,
+    "categories": 4,
+    "gallery": 6,
+    "cafe": 1,
+    "hero": 1
+  },
+  "animation": {
+    "gsapVersion": "3.15.1",
+    "scripts": [
+      [
+        "/static/vendor/gsap/gsap.min.js",
+        200
+      ],
+      [
+        "/static/vendor/gsap/ScrollTrigger.min.js",
+        200
+      ]
+    ],
+    "stages": [
+      "beans",
+      "ground",
+      "brew",
+      "serve",
+      "ground"
+    ],
+    "reducedMotion": true
+  },
+  "checks": {
+    "drfs": {
+      "endpointCount": 7,
+      "ingredients": 30,
+      "gallery": 6,
+      "cafe": "کافه برونست"
+    },
+    "fonts": [
+      "Estedad Variable",
+      "Estedad Variable",
+      "Vazirmatn Variable",
+      "Vazirmatn Variable"
+    ],
+    "centeredDesktop": true,
+    "search": {
+      "arabicLetterVariant": true,
+      "back": true,
+      "empty": true,
+      "escape": true
+    },
+    "compatibility": {
+      "status": 301,
+      "location": "/product/iced-caramel-latte/"
+    },
+    "notFound": 3,
+    "imageFallback": true,
+    "noApiOrExternalRequests": true,
+    "noJavaScript": true,
+    "adminLogin": 200
+  }
+}

@@ -83,6 +83,8 @@ class WebsiteTests(TestCase):
             self.assertContains(response, f'src="{cafe.logo.url}"')
             self.assertContains(response, f'src="{cafe.home_hero_image.url}"')
             self.assertContains(response, 'alt="تصویر ورودی کافه"')
+            self.assertContains(response, 'hero--custom')
+            self.assertNotContains(response, 'hero-vapor')
             self.assertTrue(cafe.logo.storage.exists(cafe.logo.name))
             self.assertTrue(cafe.home_hero_image.storage.exists(cafe.home_hero_image.name))
 

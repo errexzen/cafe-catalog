@@ -1,0 +1,167 @@
+{
+  "motion": {
+    "timestampsSeconds": {
+      "hero entrance": 0.2,
+      "steam, beans and light sampled": 5.4,
+      "scroll parallax": 7.2,
+      "journey transition": 9.3,
+      "four journey stages and reverse scrolling confirmed": 14.1,
+      "menu opens directly from the hero": 14.3,
+      "reduced motion hero": 16.7,
+      "reduced motion stills": 16.7
+    },
+    "animatedSamples": [
+      {
+        "steam": {
+          "transform": "matrix(1.00295, 0, -0.0155006, 1.00885, -0.805792, -4.03508)",
+          "opacity": "0.63132",
+          "animation": "hero-steam-rise",
+          "playState": "running"
+        },
+        "steamEcho": {
+          "transform": "matrix(0.955267, 0, 0.0942697, 1.09782, 0.397581, -35.8508)",
+          "opacity": "0.256723",
+          "animation": "hero-steam-echo",
+          "playState": "running"
+        },
+        "bean": {
+          "transform": "matrix(0.999668, 0.0257469, -0.0257469, 0.999668, -0.61473, -1.377)",
+          "opacity": "1",
+          "animation": "hero-bean-float",
+          "playState": "running"
+        },
+        "light": {
+          "transform": "none",
+          "opacity": "0.613335",
+          "animation": "hero-light-breathe",
+          "playState": "running"
+        }
+      },
+      {
+        "steam": {
+          "transform": "matrix(1.0306, 0, -0.0222022, 1.03883, -1.36418, -17.3857)",
+          "opacity": "0.650536",
+          "animation": "hero-steam-rise",
+          "playState": "running"
+        },
+        "steamEcho": {
+          "transform": "matrix(1.03138, 0, 0.043786, 1.13569, -4.87202, -50.8832)",
+          "opacity": "0.126161",
+          "animation": "hero-steam-echo",
+          "playState": "running"
+        },
+        "bean": {
+          "transform": "matrix(0.979419, 0.201836, -0.201836, 0.979419, -4.8518, -10.868)",
+          "opacity": "1",
+          "animation": "hero-bean-float",
+          "playState": "running"
+        },
+        "light": {
+          "transform": "none",
+          "opacity": "0.863653",
+          "animation": "hero-light-breathe",
+          "playState": "running"
+        }
+      }
+    ],
+    "entranceTargets": 7,
+    "independentBeans": 6,
+    "parallax": {
+      "initialDepth": "matrix(0.970296, 0.241922, -0.241922, 0.970296, 0, 0)",
+      "laterDepth": "matrix(0.970296, 0.241922, -0.241922, 0.970296, 0, 29.313)"
+    },
+    "pausesOutsideViewport": true,
+    "stageOrder": [
+      "beans",
+      "ground",
+      "brew",
+      "serve",
+      "ground"
+    ],
+    "reducedMotion": true,
+    "menuAccess": true,
+    "video": {
+      "width": 390,
+      "height": 844,
+      "duration": 18.4,
+      "renderTimes": [
+        0.6,
+        2.5,
+        5.5,
+        8,
+        11,
+        14.4,
+        17
+      ]
+    },
+    "visibilityEventSimulation": {
+      "hidden": "paused",
+      "visible": "running"
+    }
+  },
+  "performance": {
+    "cache": "disabled",
+    "emulation": {
+      "cpuSlowdown": 4,
+      "latencyMs": 150,
+      "downloadMbps": 1.6,
+      "uploadMbps": 0.75
+    },
+    "menuVisibleMsAfterNavigation": 1166,
+    "scrollFrameIntervalP95Ms": 21,
+    "maxScrollFrameIntervalMs": 21,
+    "largestPaint": 2320,
+    "layoutShift": 0.009291856987126932,
+    "longTasks": [],
+    "decodedHero": [
+      864,
+      1728
+    ],
+    "heroAssets": [
+      {
+        "path": "/static/css/home-hero.css",
+        "transferBytes": 8111,
+        "bodyBytes": 7811
+      },
+      {
+        "path": "/static/js/home-hero.js",
+        "transferBytes": 2151,
+        "bodyBytes": 1851
+      },
+      {
+        "path": "/static/images/hero/latte-on-slate.webp",
+        "transferBytes": 97210,
+        "bodyBytes": 96910
+      },
+      {
+        "path": "/static/images/hero/steam.webp",
+        "transferBytes": 49138,
+        "bodyBytes": 48838
+      },
+      {
+        "path": "/static/images/hero/bean-angle.webp",
+        "transferBytes": 10800,
+        "bodyBytes": 10500
+      },
+      {
+        "path": "/static/images/hero/bean-profile.webp",
+        "transferBytes": 8378,
+        "bodyBytes": 8078
+      },
+      {
+        "path": "/static/images/hero/bean-front.webp",
+        "transferBytes": 8524,
+        "bodyBytes": 8224
+      }
+    ],
+    "imageOverflow": false
+  },
+  "fallback": {
+    "javaScriptDisabled": true,
+    "resizedViewportHeights": [
+      710,
+      790,
+      844
+    ]
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "phase": "after",
+  "views": {
+    "360x800": {
+      "home": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          25,
+          255,
+          234,
+          53
+        ],
+        "cta": [
+          25,
+          390,
+          114,
+          44
+        ],
+        "logo": [
+          25,
+          18,
+          131,
+          44
+        ],
+        "image": [
+          0,
+          0,
+          360,
+          800
+        ],
+        "photo": "/static/images/hero/latte-on-slate.webp"
+      },
+      "menu": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          57,
+          13,
+          246,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "category": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          57,
+          13,
+          246,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "product": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          18,
+          380,
+          324,
+          43
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "story": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          18,
+          515,
+          324,
+          55
+        ],
+        "cta": null,
+        "logo": [
+          200,
+          14,
+          142,
+          44
+        ],
+        "image": null
+      },
+      "gallery": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          57,
+          13,
+          246,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "contact": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          57,
+          13,
+          246,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      }
+    },
+    "375x812": {
+      "home": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          26,
+          258,
+          244,
+          55
+        ],
+        "cta": [
+          26,
+          395,
+          114,
+          44
+        ],
+        "logo": [
+          26,
+          18,
+          131,
+          44
+        ],
+        "image": [
+          0,
+          0,
+          375,
+          812
+        ],
+        "photo": "/static/images/hero/latte-on-slate.webp"
+      },
+      "menu": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          58,
+          13,
+          259,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "category": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          58,
+          13,
+          259,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "product": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          19,
+          395,
+          338,
+          43
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "story": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          19,
+          525,
+          338,
+          55
+        ],
+        "cta": null,
+        "logo": [
+          214,
+          14,
+          142,
+          44
+        ],
+        "image": null
+      },
+      "gallery": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          58,
+          13,
+          259,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "contact": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          58,
+          13,
+          259,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      }
+    },
+    "390x844": {
+      "home": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          27,
+          267,
+          253,
+          57
+        ],
+        "cta": [
+          27,
+          407,
+          114,
+          44
+        ],
+        "logo": [
+          27,
+          18,
+          131,
+          44
+        ],
+        "image": [
+          0,
+          0,
+          390,
+          844
+        ],
+        "photo": "/static/images/hero/latte-on-slate.webp"
+      },
+      "menu": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          59,
+          13,
+          273,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "category": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          59,
+          13,
+          273,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "product": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          20,
+          410,
+          351,
+          43
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "story": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          20,
+          552,
+          351,
+          56
+        ],
+        "cta": null,
+        "logo": [
+          228,
+          14,
+          142,
+          44
+        ],
+        "image": null
+      },
+      "gallery": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          59,
+          13,
+          273,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "contact": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          59,
+          13,
+          273,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      }
+    },
+    "414x896": {
+      "home": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          29,
+          282,
+          269,
+          61
+        ],
+        "cta": [
+          29,
+          425,
+          114,
+          44
+        ],
+        "logo": [
+          29,
+          18,
+          131,
+          44
+        ],
+        "image": [
+          0,
+          0,
+          414,
+          896
+        ],
+        "photo": "/static/images/hero/latte-on-slate.webp"
+      },
+      "menu": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          60,
+          13,
+          294,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "category": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          60,
+          13,
+          294,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "product": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          21,
+          434,
+          373,
+          45
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "story": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          21,
+          594,
+          373,
+          59
+        ],
+        "cta": null,
+        "logo": [
+          251,
+          14,
+          142,
+          44
+        ],
+        "image": null
+      },
+      "gallery": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          60,
+          13,
+          294,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "contact": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          60,
+          13,
+          294,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      }
+    },
+    "430x932": {
+      "home": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          30,
+          292,
+          276,
+          63
+        ],
+        "cta": [
+          30,
+          438,
+          114,
+          44
+        ],
+        "logo": [
+          30,
+          18,
+          131,
+          44
+        ],
+        "image": [
+          0,
+          0,
+          430,
+          932
+        ],
+        "photo": "/static/images/hero/latte-on-slate.webp"
+      },
+      "menu": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          61,
+          13,
+          309,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "category": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          61,
+          13,
+          309,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "product": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          22,
+          450,
+          387,
+          47
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "story": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          22,
+          626,
+          387,
+          62
+        ],
+        "cta": null,
+        "logo": [
+          266,
+          14,
+          142,
+          44
+        ],
+        "image": null
+      },
+      "gallery": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          61,
+          13,
+          309,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      },
+      "contact": {
+        "dir": "rtl",
+        "lang": "fa",
+        "overflow": false,
+        "headline": [
+          61,
+          13,
+          309,
+          42
+        ],
+        "cta": null,
+        "logo": null,
+        "image": null
+      }
+    }
+  },
+  "errors": []
+}

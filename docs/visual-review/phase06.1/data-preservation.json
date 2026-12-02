@@ -1,0 +1,12 @@
+{
+  "database": true,
+  "postgresql_version": true,
+  "models": true,
+  "auth_sha256": true,
+  "media_sha256": true,
+  "migrations": true,
+  "products": 9,
+  "categories": 4,
+  "media_files": 25,
+  "active_superusers": 1
+}

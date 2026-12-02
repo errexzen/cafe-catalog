@@ -1,0 +1,42 @@
+{% load static brewnest %}
+<section class="hero scene{% if cafe.home_hero_image %} hero--custom{% endif %}" aria-labelledby="hero-title" data-home-hero>
+  {% include "components/header.html" %}
+
+  <div class="hero-art scene-photo">
+    {% if cafe.home_hero_image %}
+      {% include "components/photo.html" with src=cafe.home_hero_image|image_url alt=cafe.home_hero_image_alt fill=True eager=True only %}
+    {% else %}
+      <img class="media-fill" src="{% static 'images/hero/latte-on-slate.webp' %}"
+           alt="" fetchpriority="high" decoding="async">
+    {% endif %}
+  </div>
+
+  <div class="hero-atmosphere" aria-hidden="true">
+    <span class="hero-light"></span>
+    {% if not cafe.home_hero_image %}
+      <div class="hero-vapor">
+        <span class="hero-vapor-wisp hero-vapor-wisp--main"></span>
+        <span class="hero-vapor-wisp hero-vapor-wisp--echo"></span>
+      </div>
+      <span class="hero-bean hero-bean--high"><span></span></span>
+      <span class="hero-bean hero-bean--rim"><span></span></span>
+      <span class="hero-bean hero-bean--far"><span></span></span>
+      <span class="hero-bean hero-bean--mid"><span></span></span>
+      <span class="hero-bean hero-bean--low"><span></span></span>
+      <span class="hero-bean hero-bean--near"><span></span></span>
+    {% endif %}
+  </div>
+
+  <div class="hero-copy">
+    <p class="hero-brand">{{ cafe.name|default:"کافه برونست" }}</p>
+    <h1 id="hero-title">منوی کافه</h1>
+    <p class="hero-description">{{ cafe.introduction|default:"قهوه، نوشیدنی، دسر و غذای کافه را در منو ببینید." }}</p>
+    <a href="{{ menu_url }}" class="button button-primary">
+      {% include "components/icon.html" with name="coffee" size=17 only %} مشاهده منو
+    </a>
+  </div>
+
+  <a class="hero-scroll icon-button" href="#coffee-journey" aria-label="از دانه تا فنجان">
+    {% include "components/icon.html" with name="chevron-down" size=24 only %}
+  </a>
+</section>
