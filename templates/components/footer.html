@@ -1,0 +1,26 @@
+{% url 'website:contact' as contact_url %}
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    {% include "components/brand.html" %}
+    {% if cafe %}
+      <div class="footer-info">
+        {% if cafe.address %}
+          <a href="{{ contact_url }}">
+            {% include "components/icon.html" with name="map-pin" size=16 only %} {{ cafe.address }}
+          </a>
+        {% endif %}
+        {% if hours or cafe.opening_note %}
+          <a href="{{ contact_url }}">
+            {% include "components/icon.html" with name="clock-3" size=16 only %}
+            {% if hours %}{{ daily_hours|default:"ساعت کاری کافه" }}{% else %}{{ cafe.opening_note }}{% endif %}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+    <nav class="footer-navigation" aria-label="پیوندهای پایین صفحه">
+      {% for href, label in navigation %}
+        {% if href != home_url %}<a href="{{ href }}">{{ label }}</a>{% endif %}
+      {% endfor %}
+    </nav>
+  </div>
+</footer>

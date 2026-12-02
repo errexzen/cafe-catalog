@@ -7,7 +7,7 @@ export default function NotFound() {
       <PageToolbar title="صفحه پیدا نشد" />
       <div className="wrap empty-page">
         <p>ممکن است نشانی صفحه تغییر کرده باشد.</p>
-        <Link href="/menu" className="button button-primary">
+        <Link href="/menu" prefetch={false} className="button button-primary">
           بازگشت به منو
         </Link>
       </div>

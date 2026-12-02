@@ -1,0 +1,2 @@
+# Django runtime packages are pinned under backend/requirements/.
+-r backend/requirements/development.txt

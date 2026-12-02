@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "components/toolbar.html" with title=page_title back_url=menu_url back_label="بازگشت به منو" %}
+  <div class="wrap menu-content">
+    {% include "components/category-filters.html" %}
+    {% if products %}
+      {% include "components/product-grid.html" %}
+    {% else %}
+      <p class="search-status">در این دسته هنوز محصولی ثبت نشده است.</p>
+    {% endif %}
+  </div>
+{% endblock %}

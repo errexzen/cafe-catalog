@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load brewnest %}
+{% block content %}
+<article class="product-page">
+  <div class="product-media">
+    {% include "components/photo.html" with src=product.image|image_url alt=product.image_alt fill=True eager=True only %}
+    {% include "components/toolbar.html" with back_url=category_url back_label=category_back_label %}
+  </div>
+  <div class="wrap product-details">
+    {% if product.is_featured or not product.is_available %}
+      <div class="product-badges">
+        {% if product.is_featured %}{% include "components/signature.html" %}{% endif %}
+        {% if not product.is_available %}<span class="availability-badge">ناموجود</span>{% endif %}
+      </div>
+    {% endif %}
+    <h1>{{ product.name }}</h1>
+    <p class="product-description">{{ product.description }}</p>
+    <p class="price product-price">{{ product.price_toman|toman }}</p>
+    <section aria-labelledby="ingredients-title" class="product-section">
+      <h2 id="ingredients-title">ترکیبات</h2>
+      {% if ingredients %}
+        <ul class="{% if illustrated %}ingredient-tiles{% else %}ingredient-list{% endif %}" role="list">
+          {% for entry in ingredients %}
+            <li>
+              {% if illustrated %}
+                {% include "components/photo.html" with src=entry.src alt=entry.ingredient.image_alt extra_class="ingredient-image" width=42 height=42 only %}
+              {% endif %}
+              <span>{{ entry.ingredient.name }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>هنوز ترکیبات این محصول ثبت نشده است.</p>
+      {% endif %}
+      {% for entry in ingredients %}
+        {% if entry.ingredient.description %}<p class="ingredient-note">{{ entry.ingredient.name }}، {{ entry.ingredient.description }}</p>{% endif %}
+      {% endfor %}
+    </section>
+    {% for photo in product.additional_images.all %}
+      <div class="product-detail-photo">
+        {% include "components/photo.html" with src=photo.image|image_url alt=photo.image_alt fill=True only %}
+      </div>
+    {% endfor %}
+    <section aria-labelledby="allergens-title" class="product-section">
+      <h2 id="allergens-title">
+        {% include "components/icon.html" with name="circle-alert" size=17 only %} مواد حساسیت‌زا
+      </h2>
+      {% if product.allergens_reviewed %}
+        {% if allergens %}<p>حاوی {{ allergens }}.</p>
+        {% else %}<p>پس از بررسی، مادهٔ حساسیت‌زایی برای این محصول اعلام نشده است.</p>{% endif %}
+      {% else %}
+        <p>اطلاعات حساسیت‌زاهای این محصول هنوز تأیید نشده است.</p>
+        {% if allergens %}<p>موارد ثبت‌شده: {{ allergens }}</p>{% endif %}
+      {% endif %}
+      <p class="ingredient-note">در صورت داشتن حساسیت غذایی، از کارکنان کافه سؤال کنید.</p>
+    </section>
+  </div>
+</article>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "components/toolbar.html" with title=page_title %}
+  <section class="wrap empty-page" aria-label="خطا در دریافت اطلاعات کافه">
+    <p>در حال حاضر نتوانستیم اطلاعات کافه را دریافت کنیم. لطفاً دوباره تلاش کنید.</p>
+    <a href="{{ request.get_full_path }}" class="button button-primary">تلاش دوباره</a>
+  </section>
+{% endblock %}

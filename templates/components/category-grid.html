@@ -1,0 +1,17 @@
+{% load brewnest %}
+<ul class="category-grid" role="list">
+  {% for category in categories %}
+    <li>
+      <a href="{% url 'website:category' category.slug %}" class="category-card">
+        <div class="category-photo">
+          {% include "components/photo.html" with src=category.image|image_url alt=category.image_alt fill=True only %}
+        </div>
+        <div class="category-content">
+          {% if nested %}<h3>{{ category.name }}</h3>{% else %}<h2>{{ category.name }}</h2>{% endif %}
+          <p>{{ category.description }}</p>
+        </div>
+        <span class="category-link-icon">{% include "components/icon.html" with name="arrow-left" size=17 only %}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>

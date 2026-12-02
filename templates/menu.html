@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block head %}<script type="module" src="{% static 'js/menu-search.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="menu-browser" data-menu-browser>
+  {% include "components/toolbar.html" with title=page_title search_toggle=True %}
+  <div class="wrap menu-content">
+    <form id="menu-search" action="{{ menu_url }}" method="get" role="search" aria-label="جست‌وجو در منو"
+          {% if not show_search %}hidden{% endif %}>
+      <div class="search-field">
+        {% include "components/icon.html" with name="search" size=18 only %}
+        <label class="sr-only" for="menu-search-input">نام محصول یا ترکیبات</label>
+        <input id="menu-search-input" type="search" name="q" value="{{ query }}" maxlength="120"
+               placeholder="نام محصول یا ترکیبات" autocomplete="off">
+        <button type="button" data-search-clear class="icon-button" aria-label="پاک کردن جست‌وجو"{% if not query %} hidden{% endif %}>
+          {% include "components/icon.html" with name="x" size=18 only %}
+        </button>
+      </div>
+    </form>
+    <div data-search-results aria-live="polite"{% if not has_query %} hidden{% endif %}>
+      {% if has_query %}{% include "components/search-results.html" %}{% endif %}
+    </div>
+    <div data-category-results{% if has_query %} hidden{% endif %}>
+      {% if categories %}
+        {% include "components/category-filters.html" %}
+        {% include "components/category-grid.html" %}
+      {% else %}
+        <p class="search-status">هنوز دسته‌ای در منو منتشر نشده است.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

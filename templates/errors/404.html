@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  {% include "components/toolbar.html" with title=page_title %}
+  <div class="wrap empty-page">
+    <p>ممکن است نشانی صفحه تغییر کرده باشد.</p>
+    <a href="{{ menu_url }}" class="button button-primary">بازگشت به منو</a>
+  </div>
+{% endblock %}

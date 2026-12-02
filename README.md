@@ -1,41 +1,96 @@
 # BrewNest Café
 
-BrewNest is a Persian, mobile-first, view-only QR café menu. It runs on Next.js App Router, TypeScript, Tailwind CSS, Motion, and GSAP ScrollTrigger. The catalog uses local sample data and requires no environment variables.
+BrewNest is a Persian, RTL digital café menu. Django renders the customer site, serves the versioned REST API, and provides the staff administration interface on the same origin. PostgreSQL stores the catalog, staff accounts, and café information.
 
-## Run locally
+## Windows development
 
-Use Node.js 20.9 or newer.
+Use Python 3.14 and PostgreSQL 18. Run application commands from this repository's root in PowerShell. Django serves the website, styles, fonts, and animation assets without a Node.js process or build.
 
-```sh
-npm ci
-npm run dev
+### 1. Prepare Python and configure Django
+
+```powershell
+if (!(Test-Path .\backend\.venv\Scripts\python.exe)) { py -3.14 -m venv backend/.venv }
+.\backend\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+if (!(Test-Path .\backend\.env)) { Copy-Item .\backend\.env.example .\backend\.env }
 ```
 
-Open `http://localhost:3000`. For a production preview, run `npm run build` followed by `npm run start`. Run `npm run typecheck` for a separate TypeScript check.
+Keep the working values in the ignored `backend/.env`. For a new environment, fill the PostgreSQL settings and generate a persistent Django secret privately with `python -c 'import secrets; print(secrets.token_urlsafe(64))'`. Explicit process environment values take precedence. The root requirements file includes the pinned backend requirements.
 
-## Routes
+### 2. Check PostgreSQL and migrations
+
+This checkout uses the existing dedicated `brewnest` database on `127.0.0.1:55432`. If you use another local installation, match `backend/.env` to that server.
+
+```powershell
+$pgBin = 'C:\Program Files\PostgreSQL\18\bin'
+& "$pgBin\pg_isready.exe" -h 127.0.0.1 -p 55432
+python manage.py showmigrations
+```
+
+If the existing dedicated cluster is down, open a separate PowerShell window and start that cluster. Adjust the binary and data locations to match your installation. See the [PostgreSQL setup](backend/README.md#new-local-postgresql-cluster) if you need to create a fresh cluster.
+
+```powershell
+$pgBin = 'C:\Program Files\PostgreSQL\18\bin'
+$pgData = Join-Path $env:LOCALAPPDATA 'BrewNest\PostgreSQL18'
+& "$pgBin\postgres.exe" -D $pgData -h 127.0.0.1 -p 55432
+```
+
+Run `python manage.py migrate --noinput` if migrations are pending. To populate an intentionally fresh demo database, enable demo mode and run `python manage.py seed_demo --scope full`. Use `python manage.py createsuperuser` if the chosen database needs an administrator. The command prompts for the password.
+
+### 3. Start and stop Django
+
+```powershell
+python manage.py runserver
+```
+
+- [Customer website](http://127.0.0.1:8000/)
+- [Django Admin](http://127.0.0.1:8000/admin/)
+- [Catalog API](http://127.0.0.1:8000/api/v1/categories/)
+
+Press **Ctrl+C** in the server terminal to stop it. To run Django in the background with dependency, port, PostgreSQL, migration, and HTTP checks, use the Windows scripts instead.
+
+```powershell
+.\scripts\start-dev.ps1
+.\scripts\stop-dev.ps1
+```
+
+`start-dev.ps1 -BackendPort 8001` uses an alternate HTTP port. The scripts record the PID, executable, and start time in `backend/test-artifacts/local-dev/`, alongside the server logs. The stop script acts only on matching recorded processes. Manage PostgreSQL separately.
+
+## Routes and catalog publication
 
 | Path | Page |
-| --- | --- |
-| `/` | Café home |
-| `/menu` | Menu categories and product search |
-| `/menu/[category]` | Items and prices by category |
-| `/product/[slug]` | Photo, description, price, ingredients, and allergens |
-| `/story` | Café story |
-| `/gallery` | Café and menu photography |
-| `/contact` | Location and opening hours |
+|---|---|
+| `/` | Café home and four-stage coffee sequence |
+| `/menu/` | Published categories and Persian product search |
+| `/menu/<slug>/` | Published products in the category |
+| `/product/<slug>/` | Price, photos, ingredients, allergen review, and availability |
+| `/story/` | Café introduction and story |
+| `/gallery/` | Published photos |
+| `/contact/` | Address, links, phone, and opening hours |
 
-Edit the sample menu and café information in `src/lib/catalog.ts`. The sample prices use toman. Confirm recipes, allergens, prices, opening hours, and the exact café address before using the menu with customers. The map link currently points to Golsar Street in Rasht.
+Django redirects the old slashless URLs. Public views read PostgreSQL through shared ORM queries. Refresh an open page to see newly saved Admin changes. Published products can remain visible as unavailable. Unpublished products and categories return 404. Search uses `/menu/?q=...` and accepts Persian and Arabic forms of the same letters.
 
-## Frontend and future catalog API
+`templates/` contains the pages and shared components. `static/` contains CSS, vanilla JavaScript, the fonts and icon sprite, and the original GSAP and ScrollTrigger files. Django serves the original photos in `public/images/` under `/static/images/`. Staff uploads use `DJANGO_MEDIA_ROOT` and `DJANGO_MEDIA_URL`. See the [API contract](backend/API.md) and [production deployment notes](backend/README.md#production-deployment).
 
-The app self-hosts the variable Persian fonts [Estedad](https://fontsource.org/fonts/estedad) and [Vazirmatn](https://fontsource.org/fonts/vazirmatn) through Fontsource. The homepage loads animation code as visitors approach the four-stage coffee sequence. Reduced-motion visitors see the same sequence as still images and captions.
+## Checks
 
-Next.js pages read categories, products, gallery images, and café information through the asynchronous `catalog` interface in `src/lib/catalog.ts`. The server pages provide the menu search component with the fields it needs for local filtering.
+```powershell
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test --noinput
+python manage.py collectstatic --noinput
+```
 
-For the Django milestone, define public read-only Django REST Framework endpoints and Django Admin editing against PostgreSQL. Keep the current category and product slugs, store prices as integers in toman, and return active records in café-defined order. Include featured status, image URLs and Persian alt text, ingredients, allergens, gallery order, and opening hours. Adapt those responses inside `catalog` and configure Next.js image sources for the media host. Replace the sample catalog’s fixed list of prerendered routes with on-demand rendering or a rebuild, and have Admin edits trigger revalidation for updated records.
+Run the test suite with a development PostgreSQL role permitted to create a separate test database. `collectstatic` gathers site and Admin assets for the production static host. Uploads require separate storage, backups, and media serving.
 
-See the [mobile visual review](docs/visual-review/README.md) for the reference comparison and 390 px captures.
+## Legacy preview and recovery
+
+The Phase 05 Next.js implementation remains in `src/`, with its existing package manifest, lockfile, and configuration. It is an optional historical preview. If you need to run it, use its original `.env.local` settings and `npm.cmd ci` followed by `npm.cmd run dev -- -H 127.0.0.1 -p 3000`, with Django serving the REST API on port 8000. `scripts/phase05-integration.mjs` is the retired preview's integration harness. Both the preview and Django pages can read the preserved database without a data restore.
+
+Local Phase 05.2 evidence is in `backend/test-artifacts/phase05.2/`. Keep the PostgreSQL archive and uploaded media backup private and together. Use a separate PostgreSQL database for a restore rehearsal. The migration kept `backend/config/`, app labels, migrations, and the existing environment location to preserve import paths and deployed settings. The root and backend management scripts both use the same Django project.
+
+See the [backend setup](backend/README.md) for manager roles and the [historical visual review](docs/visual-review/README.md) for the mobile design.
 
 ## Photography
 

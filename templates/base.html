@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0908">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="{{ page_description|default:'منوی کافه برونست. قهوه‌ها، نوشیدنی‌ها، دسرها و غذاها را همراه با قیمت و ترکیبات ببینید.' }}">
+  <title>{% if page_title %}{{ page_title }} | {% endif %}کافه برونست</title>
+  <link rel="icon" href="{% static 'brand.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script type="module" src="{% static 'js/site.js' %}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+  <div class="site-shell">
+    <main id="main-content" tabindex="-1">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "components/footer.html" %}
+  </div>
+</body>
+</html>

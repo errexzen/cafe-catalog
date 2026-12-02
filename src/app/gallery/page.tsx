@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CatalogImage } from "@/components/catalog-image";
 import { PageToolbar } from "@/components/page-toolbar";
 import { catalog } from "@/lib/catalog";
 
@@ -10,21 +10,20 @@ export default async function GalleryPage() {
   return (
     <>
       <PageToolbar title="گالری" />
-      <div className="wrap gallery-grid">
-        {photos.map(({ src, alt, caption }) => (
-          <figure key={src}>
+      {photos.length ? <div className="wrap gallery-grid">
+        {photos.map(({ id, photo, title, description }) => (
+          <figure key={id}>
             <div className="gallery-photo">
-              <Image
-                src={src}
-                alt={alt}
+              <CatalogImage
+                photo={photo}
                 fill
                 sizes="(min-width: 512px) 225px, 45vw"
               />
             </div>
-            <figcaption className="sr-only">{caption}</figcaption>
+            <figcaption className="sr-only">{title}{description ? `؛ ${description}` : ""}</figcaption>
           </figure>
         ))}
-      </div>
+      </div> : <div className="wrap empty-page"><p>هنوز تصویری در گالری منتشر نشده است.</p></div>}
     </>
   );
 }

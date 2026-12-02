@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load brewnest %}
+{% block content %}
+  {% include "components/toolbar.html" with title=page_title %}
+  {% if cafe %}
+    <section class="wrap contact-scene" aria-label="نشانی و ساعت کاری کافه">
+      <span class="contact-pin">{% include "components/icon.html" with name="map-pin" size=28 only %}</span>
+      <dl class="visit-details">
+        <div>
+          <dt>{% include "components/icon.html" with name="map-pin" size=18 only %} نشانی</dt>
+          <dd>{{ cafe.address|default:"هنوز ثبت نشده است." }}</dd>
+        </div>
+        <div>
+          <dt>{% include "components/icon.html" with name="clock-3" size=18 only %} ساعت کاری</dt>
+          <dd>
+            {% if daily_hours %}{{ daily_hours }}
+            {% elif hours %}
+              <ul class="hours-list" role="list">
+                {% for row in hours %}<li>{{ row.get_day_of_week_display }}، {{ row|hours_label }}</li>{% endfor %}
+              </ul>
+            {% else %}{{ cafe.opening_note|default:"هنوز ثبت نشده است." }}{% endif %}
+          </dd>
+        </div>
+        {% if cafe.phone_number %}
+          <div>
+            <dt>{% include "components/icon.html" with name="phone" size=18 only %} تلفن</dt>
+            <dd><a href="tel:{{ cafe.phone_number|phone_digits }}"><bdi dir="ltr">{{ cafe.phone_number|digits }}</bdi></a></dd>
+          </div>
+        {% endif %}
+      </dl>
+      {% with maps=cafe.map_url|web_url instagram=cafe.instagram_url|web_url telegram=cafe.telegram_url|web_url %}
+        <div class="contact-links">
+          {% if maps %}<a href="{{ maps }}" class="button button-secondary">{% include "components/icon.html" with name="map-pin" size=17 only %} دیدن نشانی روی نقشه</a>{% endif %}
+          {% if instagram %}<a href="{{ instagram }}" class="button button-secondary">اینستاگرام</a>{% endif %}
+          {% if telegram %}<a href="{{ telegram }}" class="button button-secondary">تلگرام</a>{% endif %}
+        </div>
+      {% endwith %}
+    </section>
+  {% else %}
+    <div class="wrap empty-page"><p>هنوز اطلاعات تماس کافه منتشر نشده است.</p></div>
+  {% endif %}
+{% endblock %}

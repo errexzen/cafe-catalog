@@ -1,0 +1,7 @@
+{% load brewnest %}
+{% if products %}
+  <p class="search-status" role="status">{{ products|length|number }} محصول پیدا شد</p>
+  {% include "components/product-grid.html" %}
+{% else %}
+  <p class="search-status" role="status">محصولی پیدا نشد.</p>
+{% endif %}

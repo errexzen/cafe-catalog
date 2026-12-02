@@ -1,0 +1,9 @@
+{% if src %}
+  <img src="{{ src }}" alt="{{ alt|default:'' }}"{% if width %} width="{{ width }}"{% endif %}{% if height %} height="{{ height }}"{% endif %}
+       class="{% if fill %}media-fill{% endif %} {{ extra_class|default:'' }}"
+       {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" data-catalog-image>
+{% endif %}
+<span class="catalog-image-placeholder{% if fill %} catalog-image-fill{% endif %} {{ extra_class|default:'' }}"
+      {% if src %}hidden{% endif %}{% if alt %} role="img" aria-label="{{ alt }}؛ تصویر در دسترس نیست"{% else %} aria-hidden="true"{% endif %}>
+  {% include "components/icon.html" with name="image-off" size=20 only %}
+</span>

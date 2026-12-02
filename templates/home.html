@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static brewnest %}
+{% block head %}<script type="module" src="{% static 'js/coffee-motion.js' %}"></script>{% endblock %}
+{% block content %}
+  {% include "components/header.html" %}
+  <section class="hero scene" aria-labelledby="hero-title">
+    <div class="scene-photo">
+      {% if cafe.home_hero_image %}
+        {% include "components/photo.html" with src=cafe.home_hero_image|image_url alt=cafe.home_hero_image_alt fill=True eager=True only %}
+      {% else %}
+        {% static 'images/hero-cup-steam.webp' as hero_image %}
+        {% include "components/photo.html" with src=hero_image alt="" fill=True eager=True only %}
+      {% endif %}
+    </div>
+    <div class="wrap hero-copy">
+      <p class="hero-brand">{{ cafe.name|default:"کافه برونست" }}</p>
+      <h1 id="hero-title">منوی کافه</h1>
+      <p class="hero-description">{{ cafe.introduction|default:"قهوه، نوشیدنی، دسر و غذای کافه را در منو ببینید." }}</p>
+      <a href="{{ menu_url }}" class="button button-primary">
+        {% include "components/icon.html" with name="coffee" size=18 only %} مشاهده منو
+      </a>
+    </div>
+    <a class="hero-scroll icon-button" href="#coffee-journey" aria-label="از دانه تا فنجان">
+      {% include "components/icon.html" with name="chevron-down" size=25 only %}
+    </a>
+  </section>
+  {% include "components/coffee-journey.html" %}
+  <section class="wrap home-menu" aria-labelledby="home-menu-title">
+    <div class="section-heading">
+      <h2 id="home-menu-title">منوی کافه</h2>
+      <a href="{{ menu_url }}" class="text-link">دیدن همهٔ دسته‌ها</a>
+    </div>
+    {% if categories %}
+      {% include "components/category-grid.html" with nested=True %}
+    {% else %}
+      <p class="search-status">هنوز دسته‌ای در منو منتشر نشده است.</p>
+    {% endif %}
+  </section>
+  {% if cafe %}{% include "components/cafe-scene.html" %}{% endif %}
+{% endblock %}

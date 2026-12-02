@@ -6,14 +6,6 @@ import { catalog } from "@/lib/catalog";
 
 type Props = { params: Promise<{ category: string }> };
 
-export const dynamicParams = false;
-
-export async function generateStaticParams() {
-  return (await catalog.listCategories()).map(({ slug }) => ({
-    category: slug,
-  }));
-}
-
 async function findCategory(params: Props["params"]) {
   const category = await catalog.getCategory((await params).category);
   if (!category) notFound();
@@ -21,8 +13,8 @@ async function findCategory(params: Props["params"]) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { name, description } = await findCategory(params);
-  return { title: name, description };
+  const category = await catalog.getCategory((await params).category);
+  return category ? { title: category.name, description: category.description } : {};
 }
 
 export default async function CategoryPage({ params }: Props) {

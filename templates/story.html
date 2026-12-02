@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if cafe %}
+    <article>
+      {% include "components/header.html" %}
+      {% include "components/cafe-scene.html" with story=True %}
+      <section id="our-story" class="wrap story-copy" aria-labelledby="story-heading">
+        <h2 id="story-heading">داستان ما</h2>
+        <p class="cafe-story-text">{{ cafe.story }}</p>
+        <a href="{% url 'website:contact' %}" class="button button-secondary">نشانی و ساعت کاری</a>
+      </section>
+    </article>
+  {% else %}
+    {% include "components/toolbar.html" with title=page_title %}
+    <div class="wrap empty-page"><p>هنوز اطلاعات کافه منتشر نشده است.</p></div>
+  {% endif %}
+{% endblock %}

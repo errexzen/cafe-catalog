@@ -1,0 +1,19 @@
+<nav aria-label="دسته‌بندی‌های منو" class="category-filters">
+  <a href="{{ menu_url }}"{% if not selected_category %} aria-current="page"{% endif %}>
+    {% include "components/icon.html" with name="layout-grid" size=19 only %} همه
+  </a>
+  {% for category in categories %}
+    <a href="{% url 'website:category' category.slug %}"{% if selected_category.slug == category.slug %} aria-current="page"{% endif %}>
+      {% if category.icon == 'beverages' %}
+        {% include "components/icon.html" with name="glass-water" only %}
+      {% elif category.icon == 'desserts' %}
+        {% include "components/icon.html" with name="cake-slice" only %}
+      {% elif category.icon == 'food' %}
+        {% include "components/icon.html" with name="sandwich" only %}
+      {% else %}
+        {% include "components/icon.html" with name="coffee" only %}
+      {% endif %}
+      <span class="category-filter-label">{{ category.name }}</span>
+    </a>
+  {% endfor %}
+</nav>

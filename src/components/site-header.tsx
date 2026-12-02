@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { siteLinks } from "@/lib/navigation";
+import type { Photo } from "@/lib/catalog-types";
 import { Brand } from "./brand";
 
 export function NavigationToggle() {
@@ -53,6 +54,7 @@ export function NavigationToggle() {
                 <Link
                   key={href}
                   href={href}
+                  prefetch={false}
                   aria-current={pathname === href ? "page" : undefined}
                   onClick={() => {
                     setOpen(false);
@@ -70,14 +72,13 @@ export function NavigationToggle() {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ logo }: { logo?: Photo }) {
   const pathname = usePathname();
-  if (pathname !== "/" && pathname !== "/story") return null;
 
   return (
     <header className="site-header">
       <div className="wrap site-header-inner">
-        <Brand />
+        <Brand logo={logo} />
         <NavigationToggle key={pathname} />
       </div>
     </header>

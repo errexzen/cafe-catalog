@@ -1,39 +1,66 @@
 "use client";
 
 import { Search, X } from "lucide-react";
-import { useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import type { ProductPreview } from "@/lib/catalog-types";
 import { formatNumber, normalizeSearch } from "@/lib/persian";
-import { ProductGrid, type ProductPreview } from "./menu";
+import { ProductGrid } from "./menu";
 import { PageToolbar } from "./page-toolbar";
 
-export type SearchEntry = ProductPreview & { searchText: string };
+type SearchResult = { query: string; attempt: number; products: ProductPreview[] | null };
 
 export function MenuBrowser({
-  products,
+  initialQuery,
   children,
 }: {
-  products: readonly SearchEntry[];
+  initialQuery: string;
   children: ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(Boolean(initialQuery));
+  const [query, setQuery] = useState(initialQuery);
+  const [result, setResult] = useState<SearchResult>();
+  const [attempt, setAttempt] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const searchId = useId();
-  const keywords = normalizeSearch(query).split(" ").filter(Boolean);
-  const matches = keywords.length
-    ? products.filter(({ searchText }) =>
-        keywords.every(
-          (word) =>
-            searchText.includes(word) ||
-            searchText.replaceAll(" ", "").includes(word),
-        ),
-      )
-    : [];
+  const search = normalizeSearch(query);
+  const active = result?.query === search && result.attempt === attempt ? result : undefined;
+  const matches = active?.products;
+
+  useEffect(() => {
+    if (!search) return;
+    const request = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(`/api/catalog-search?${new URLSearchParams({ q: search })}`, {
+          cache: "no-store",
+          signal: request.signal,
+        });
+        if (!response.ok) throw new Error("Search unavailable");
+        const products: ProductPreview[] = await response.json();
+        if (!request.signal.aborted) setResult({ query: search, attempt, products });
+      } catch {
+        if (!request.signal.aborted) setResult({ query: search, attempt, products: null });
+      }
+    }, 220);
+    return () => {
+      clearTimeout(timer);
+      request.abort();
+    };
+  }, [search, attempt]);
+
+  function updateQuery(value: string) {
+    setQuery(value);
+    // Keep a search in the browser's current history entry when opening a product.
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set("q", value);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url);
+  }
 
   function closeSearch() {
     setOpen(false);
-    setQuery("");
+    updateQuery("");
     button.current?.focus();
   }
 
@@ -88,9 +115,10 @@ export function MenuBrowser({
               ref={input}
               type="search"
               value={query}
+              maxLength={120}
               placeholder="نام محصول یا ترکیبات"
               autoComplete="off"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => updateQuery(event.target.value)}
             />
             {query && (
               <button
@@ -98,7 +126,7 @@ export function MenuBrowser({
                 className="icon-button"
                 aria-label="پاک کردن جست‌وجو"
                 onClick={() => {
-                  setQuery("");
+                  updateQuery("");
                   input.current?.focus();
                 }}
               >
@@ -109,17 +137,24 @@ export function MenuBrowser({
         </div>
         {open && (
           <p
-            className={keywords.length ? "search-status" : "sr-only"}
+            className={search ? "search-status" : "sr-only"}
             role="status"
           >
-            {keywords.length
-              ? matches.length
-                ? `${formatNumber(matches.length)} محصول پیدا شد`
-                : "محصولی پیدا نشد."
-              : ""}
+            {search && (active
+              ? matches === null
+                ? "در حال حاضر جست‌وجو در دسترس نیست."
+                : matches?.length
+                  ? `${formatNumber(matches.length)} محصول پیدا شد`
+                  : "محصولی پیدا نشد."
+              : "در حال جست‌وجو…")}
           </p>
         )}
-        {keywords.length ? <ProductGrid products={matches} /> : children}
+        {search ? matches?.length ? <ProductGrid products={matches} /> : null : children}
+        {search && matches === null && (
+          <button type="button" className="button button-secondary" onClick={() => setAttempt((value) => value + 1)}>
+            تلاش دوباره
+          </button>
+        )}
       </div>
     </div>
   );

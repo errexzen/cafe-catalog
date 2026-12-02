@@ -1,0 +1,12 @@
+<div class="nav-toggle" data-navigation>
+  <button class="icon-button" type="button" aria-label="باز کردن منوی سایت"
+          aria-expanded="false" aria-controls="site-navigation" data-navigation-button>
+    <span data-icon-closed>{% include "components/icon.html" with name="menu" size=23 only %}</span>
+    <span data-icon-open hidden>{% include "components/icon.html" with name="x" size=22 only %}</span>
+  </button>
+  <nav id="site-navigation" aria-label="منوی اصلی سایت" class="nav-panel" hidden>
+    {% for href, label in navigation %}
+      <a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+</div>

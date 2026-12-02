@@ -16,7 +16,7 @@ export function PageToolbar({
 }) {
   return (
     <header className="page-toolbar">
-      <Link href={backHref} className="icon-button" aria-label={backLabel}>
+      <Link href={backHref} prefetch={false} className="icon-button" aria-label={backLabel}>
         <ArrowRight size={22} aria-hidden="true" />
       </Link>
       {title ? <h1>{title}</h1> : <span />}

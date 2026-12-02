@@ -1,0 +1,6 @@
+{% load static %}
+<svg aria-hidden="true" focusable="false" width="{{ size|default:20 }}" height="{{ size|default:20 }}"
+     viewBox="0 0 24 24" fill="{% if solid %}currentColor{% else %}none{% endif %}"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <use href="{% static 'vendor/lucide/icons.svg' %}#{{ name }}"></use>
+</svg>

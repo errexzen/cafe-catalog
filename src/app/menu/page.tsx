@@ -2,47 +2,23 @@ import type { Metadata } from "next";
 import { CategoryFilters, CategoryGrid } from "@/components/menu";
 import { MenuBrowser } from "@/components/menu-browser";
 import { catalog } from "@/lib/catalog";
-import { normalizeSearch } from "@/lib/persian";
 
 export const metadata: Metadata = { title: "منو" };
 
-export default async function MenuPage() {
-  const [categories, products] = await Promise.all([
-    catalog.listCategories(),
-    catalog.listProducts(),
-  ]);
-  const entries = products.map(
-    ({
-      slug,
-      category,
-      name,
-      description,
-      price,
-      ingredients,
-      photo,
-      signature,
-    }) => ({
-      slug,
-      name,
-      price,
-      photo,
-      signature,
-      searchText: normalizeSearch(
-        [
-          name,
-          slug,
-          description,
-          ...ingredients,
-          categories.find((entry) => entry.slug === category)?.name ?? "",
-        ].join(" "),
-      ),
-    }),
-  );
+type Props = { searchParams: Promise<{ q?: string | string[] }> };
+
+export default async function MenuPage({ searchParams }: Props) {
+  const [categories, { q }] = await Promise.all([catalog.listCategories(), searchParams]);
+  const initialQuery = typeof q === "string" ? q.slice(0, 120) : "";
 
   return (
-    <MenuBrowser products={entries}>
-      <CategoryFilters categories={categories} />
-      <CategoryGrid categories={categories} />
+    <MenuBrowser initialQuery={initialQuery}>
+      {categories.length ? (
+        <>
+          <CategoryFilters categories={categories} />
+          <CategoryGrid categories={categories} />
+        </>
+      ) : <p className="search-status">هنوز دسته‌ای در منو منتشر نشده است.</p>}
     </MenuBrowser>
   );
 }

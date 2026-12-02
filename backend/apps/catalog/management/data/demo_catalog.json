@@ -1,0 +1,462 @@
+{
+  "categories": [
+    {
+      "slug": "coffee",
+      "name": "قهوه",
+      "description": "اسپرسو، لاته، کاپوچینو و قهوه‌های سرد",
+      "photo": {
+        "filename": "cappuccino.webp",
+        "alt": "کاپوچینو با طرح برگ روی فوم شیر"
+      }
+    },
+    {
+      "slug": "beverages",
+      "name": "نوشیدنی‌ها",
+      "description": "نوشیدنی‌های خنک و میوه‌ای",
+      "photo": {
+        "filename": "berry-hibiscus.webp",
+        "alt": "نوشیدنی سرخ چای ترش با تمشک"
+      }
+    },
+    {
+      "slug": "desserts",
+      "name": "دسرها",
+      "description": "کیک، شیرینی و کراسان تازه",
+      "photo": {
+        "filename": "chocolate-cake.webp",
+        "alt": "کیک لایه‌ای شکلاتی با تمشک"
+      }
+    },
+    {
+      "slug": "food",
+      "name": "غذاها",
+      "description": "ساندویچ‌های گرم و غذاهای سبک",
+      "photo": {
+        "filename": "chicken-croissant.webp",
+        "alt": "ساندویچ کراسان با مرغ و سبزیجات"
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "iced-caramel-latte",
+      "category": "coffee",
+      "name": "آیس لاته کارامل",
+      "description": "اسپرسوی دبل با شیر سرد و یخ، همراه با سس کارامل دست‌ساز کافه.",
+      "price": 185000,
+      "photo": {
+        "filename": "caramel-latte-scene.webp",
+        "alt": "آیس لاته در لیوان شیار‌دار با یخ و سس کارامل"
+      },
+      "additional_images": [
+        {
+          "filename": "caramel-detail.webp",
+          "alt": "نمای نزدیک از سس کارامل خانگی"
+        }
+      ],
+      "ingredients": [
+        "double-espresso",
+        "whole-milk",
+        "caramel-sauce",
+        "ice"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "featured": true
+    },
+    {
+      "slug": "cappuccino",
+      "category": "coffee",
+      "name": "کاپوچینو",
+      "description": "اسپرسوی دبل با لایه‌ای ضخیم از کف لطیف شیر.",
+      "price": 170000,
+      "photo": {
+        "filename": "cappuccino.webp",
+        "alt": "کاپوچینو با طرح برگ روی فوم شیر"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "double-espresso",
+        "whole-milk"
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "espresso",
+      "category": "coffee",
+      "name": "اسپرسو",
+      "description": "یک شات غلیظ از ترکیب اختصاصی قهوهٔ کافه، با کرمای طلایی.",
+      "price": 95000,
+      "photo": {
+        "filename": "espresso.webp",
+        "alt": "فنجان کوچک اسپرسو با کرمای طلایی"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "ground-coffee",
+        "filtered-water"
+      ],
+      "allergens": [],
+      "featured": false
+    },
+    {
+      "slug": "berry-hibiscus-cooler",
+      "category": "beverages",
+      "name": "نوشیدنی چای ترش و تمشک",
+      "description": "چای ترش و تمشک تازه با کمی آب گازدار، سرو شده با یخ.",
+      "price": 155000,
+      "photo": {
+        "filename": "berry-hibiscus.webp",
+        "alt": "نوشیدنی سرخ چای ترش با تمشک"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "hibiscus",
+        "raspberry",
+        "sparkling-water",
+        "sugar-syrup",
+        "ice"
+      ],
+      "allergens": [],
+      "featured": false
+    },
+    {
+      "slug": "lemon-mint-soda",
+      "category": "beverages",
+      "name": "سودای لیمو و نعناع",
+      "description": "آب لیموی تازه و برگ نعناع، همراه با آب گازدار و یخ.",
+      "price": 135000,
+      "photo": {
+        "filename": "lemon-mint.webp",
+        "alt": "لیوان سودای لیمو با نعناع و یخ"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "lemon-juice",
+        "mint",
+        "sparkling-water",
+        "sugar-syrup",
+        "ice"
+      ],
+      "allergens": [],
+      "featured": false
+    },
+    {
+      "slug": "chocolate-layer-cake",
+      "category": "desserts",
+      "name": "کیک شکلاتی لایه‌ای",
+      "description": "لایه‌هایی از کیک کاکائویی و گاناش شکلات تلخ، با تمشک تازه.",
+      "price": 210000,
+      "photo": {
+        "filename": "chocolate-cake.webp",
+        "alt": "کیک لایه‌ای شکلاتی با تمشک"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "wheat-flour",
+        "cocoa",
+        "dark-chocolate",
+        "egg",
+        "butter",
+        "cream",
+        "sugar",
+        "raspberry"
+      ],
+      "allergens": [
+        "wheat",
+        "eggs",
+        "milk",
+        "soy"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "butter-croissant",
+      "category": "desserts",
+      "name": "کراسان کره‌ای",
+      "description": "کراسان با لایه‌های طلایی و ترد و بافتی نرم و کره‌ای درون آن.",
+      "price": 125000,
+      "photo": {
+        "filename": "butter-croissant.webp",
+        "alt": "کراسان کره‌ای طلایی روی بشقاب تیره"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "wheat-flour",
+        "butter",
+        "yeast",
+        "sugar",
+        "salt",
+        "egg-wash"
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "roast-chicken-croissant",
+      "category": "food",
+      "name": "کراسان مرغ برشته",
+      "description": "مرغ برشته، کاهو، گوجه و سس مایونز خردلی در کراسان کره‌ای.",
+      "price": 265000,
+      "photo": {
+        "filename": "chicken-croissant.webp",
+        "alt": "ساندویچ کراسان با مرغ و سبزیجات"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "butter-croissant",
+        "roast-chicken",
+        "lettuce",
+        "tomato",
+        "mustard-mayonnaise"
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "mustard"
+      ],
+      "featured": false
+    },
+    {
+      "slug": "sourdough-grilled-cheese",
+      "category": "food",
+      "name": "ساندویچ پنیر با نان خمیرترش",
+      "description": "چدار و موزارلای ذوب‌شده میان دو برش نان خمیرترش برشته با کره.",
+      "price": 235000,
+      "photo": {
+        "filename": "grilled-cheese.webp",
+        "alt": "دو برش مثلثی ساندویچ پنیر برشته"
+      },
+      "additional_images": [],
+      "ingredients": [
+        "wheat-sourdough",
+        "cheddar",
+        "mozzarella",
+        "butter"
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "featured": false
+    }
+  ],
+  "ingredients": {
+    "double-espresso": {
+      "name": "اسپرسوی دبل",
+      "description": "",
+      "photo": {
+        "filename": "ingredient-coffee.webp",
+        "alt": "اسپرسوی دبل"
+      }
+    },
+    "whole-milk": {
+      "name": "شیر پرچرب",
+      "description": "",
+      "photo": {
+        "filename": "ingredient-milk.webp",
+        "alt": "شیر پرچرب"
+      }
+    },
+    "caramel-sauce": {
+      "name": "سس کارامل",
+      "description": "شکر، خامه، کره و نمک",
+      "photo": {
+        "filename": "ingredient-caramel.webp",
+        "alt": "سس کارامل"
+      }
+    },
+    "ice": {
+      "name": "یخ",
+      "description": "",
+      "photo": {
+        "filename": "ingredient-ice.webp",
+        "alt": "یخ"
+      }
+    },
+    "ground-coffee": {
+      "name": "قهوهٔ آسیاب‌شده",
+      "description": ""
+    },
+    "filtered-water": {
+      "name": "آب تصفیه‌شده",
+      "description": ""
+    },
+    "hibiscus": {
+      "name": "چای ترش",
+      "description": ""
+    },
+    "raspberry": {
+      "name": "تمشک",
+      "description": ""
+    },
+    "sparkling-water": {
+      "name": "آب گازدار",
+      "description": ""
+    },
+    "sugar-syrup": {
+      "name": "شربت شکر",
+      "description": ""
+    },
+    "lemon-juice": {
+      "name": "آب لیمو",
+      "description": ""
+    },
+    "mint": {
+      "name": "نعناع",
+      "description": ""
+    },
+    "wheat-flour": {
+      "name": "آرد گندم",
+      "description": ""
+    },
+    "cocoa": {
+      "name": "کاکائو",
+      "description": ""
+    },
+    "dark-chocolate": {
+      "name": "شکلات تلخ",
+      "description": "حاوی لسیتین سویا"
+    },
+    "egg": {
+      "name": "تخم‌مرغ",
+      "description": ""
+    },
+    "butter": {
+      "name": "کره",
+      "description": ""
+    },
+    "cream": {
+      "name": "خامه",
+      "description": ""
+    },
+    "sugar": {
+      "name": "شکر",
+      "description": ""
+    },
+    "yeast": {
+      "name": "خمیرمایه",
+      "description": ""
+    },
+    "salt": {
+      "name": "نمک",
+      "description": ""
+    },
+    "egg-wash": {
+      "name": "رومال تخم‌مرغ",
+      "description": ""
+    },
+    "butter-croissant": {
+      "name": "کراسان کره‌ای",
+      "description": "گندم، شیر، تخم‌مرغ"
+    },
+    "roast-chicken": {
+      "name": "مرغ برشته",
+      "description": ""
+    },
+    "lettuce": {
+      "name": "کاهو",
+      "description": ""
+    },
+    "tomato": {
+      "name": "گوجه‌فرنگی",
+      "description": ""
+    },
+    "mustard-mayonnaise": {
+      "name": "مایونز خردلی",
+      "description": "تخم‌مرغ و خردل"
+    },
+    "wheat-sourdough": {
+      "name": "نان خمیرترش گندم",
+      "description": ""
+    },
+    "cheddar": {
+      "name": "چدار",
+      "description": ""
+    },
+    "mozzarella": {
+      "name": "موزارلا",
+      "description": ""
+    }
+  },
+  "allergens": {
+    "milk": "شیر",
+    "wheat": "گندم",
+    "eggs": "تخم‌مرغ",
+    "soy": "سویا",
+    "mustard": "خردل"
+  },
+  "cafe": {
+    "name": "کافه برونست",
+    "introduction": "جایی برای قهوه، آرامش و گفت‌وگوهای خوب در رشت.",
+    "story": "برونست را برای وقت‌هایی ساختیم که یک فنجان قهوه به گفت‌وگویی طولانی بدل می‌شود.",
+    "address": "رشت، خیابان گلسار",
+    "opening_note": "هر روز، از ۰۸:۰۰ تا ۲۳:۰۰",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=Golsar+Street%2C+Rasht",
+    "photo": {
+      "filename": "cafe-window.webp",
+      "alt": "میز چوبی و گل‌های زرد زیر چراغ گرم، کنار پنجرهٔ باران‌خوردهٔ کافه"
+    },
+    "opens_at": "08:00",
+    "closes_at": "23:00"
+  },
+  "gallery": [
+    {
+      "key": "cafe-window",
+      "title": "میز کنار پنجره",
+      "photo": {
+        "filename": "cafe-window.webp",
+        "alt": "میز چوبی و گل‌های زرد زیر چراغ گرم، کنار پنجرهٔ باران‌خوردهٔ کافه"
+      }
+    },
+    {
+      "key": "cafe-interior",
+      "title": "فضای کافه",
+      "photo": {
+        "filename": "cafe-interior.webp",
+        "alt": "فضای داخلی کافه با نور گرم و پنجره‌های بلند"
+      }
+    },
+    {
+      "key": "butter-croissant",
+      "title": "کراسان کره‌ای",
+      "photo": {
+        "filename": "butter-croissant.webp",
+        "alt": "کراسان کره‌ای تازه روی بشقاب تیره"
+      }
+    },
+    {
+      "key": "latte-hero",
+      "title": "از بار قهوه",
+      "photo": {
+        "filename": "latte-hero.webp",
+        "alt": "بخار لاته با طرح برگ در فنجان تیره"
+      }
+    },
+    {
+      "key": "chocolate-cake",
+      "title": "کیک شکلاتی",
+      "photo": {
+        "filename": "chocolate-cake.webp",
+        "alt": "کیک لایه‌ای شکلاتی با تمشک"
+      }
+    },
+    {
+      "key": "berry-hibiscus",
+      "title": "چای ترش و تمشک",
+      "photo": {
+        "filename": "berry-hibiscus.webp",
+        "alt": "نوشیدنی سرخ چای ترش با تمشک"
+      }
+    }
+  ]
+}

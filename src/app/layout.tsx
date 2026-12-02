@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 import "@fontsource-variable/estedad";
 import "@fontsource-variable/vazirmatn";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { getCafeForLayout } from "@/lib/catalog";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "کافه برونست", template: "%s | کافه برونست" },
   description:
-    "منوی کافه برونست در رشت. قهوه‌ها، نوشیدنی‌ها، دسرها و غذاها را همراه با قیمت و ترکیبات ببینید.",
+    "منوی کافه برونست. قهوه‌ها، نوشیدنی‌ها، دسرها و غذاها را همراه با قیمت و ترکیبات ببینید.",
 };
 
 export const viewport: Viewport = {
@@ -17,7 +17,10 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const cafe = await getCafeForLayout();
   return (
     <html lang="fa" dir="rtl">
       <body>
@@ -25,11 +28,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           رفتن به محتوای اصلی
         </a>
         <div className="site-shell">
-          <SiteHeader />
           <main id="main-content" tabIndex={-1}>
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter cafe={cafe} />
         </div>
       </body>
     </html>

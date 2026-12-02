@@ -1,18 +1,16 @@
 import { ArrowLeft } from "lucide-react";
-import Image from "next/image";
 import Link from "next/link";
-import { catalog } from "@/lib/catalog";
+import type { Cafe } from "@/lib/catalog-types";
+import { CatalogImage } from "./catalog-image";
 
-export async function CafeScene({ story = false }: { story?: boolean }) {
-  const cafe = await catalog.getCafe();
+export function CafeScene({ cafe, story = false }: { cafe: Cafe; story?: boolean }) {
   const Heading = story ? "h1" : "h2";
 
   return (
     <section className="cafe-scene scene" aria-labelledby="cafe-title">
       <div className="scene-photo">
-        <Image
-          src={cafe.photo.src}
-          alt={cafe.photo.alt}
+        <CatalogImage
+          photo={cafe.photo}
           fill
           preload={story}
           sizes="(min-width: 512px) 512px, 100vw"
@@ -20,8 +18,8 @@ export async function CafeScene({ story = false }: { story?: boolean }) {
       </div>
       <div className="wrap cafe-scene-copy">
         <Heading id="cafe-title">کافهٔ ما</Heading>
-        <p>جایی برای قهوه، آرامش و گفت‌وگوهای خوب در رشت.</p>
-        <Link href={story ? "#our-story" : "/story"} className="scene-link">
+        <p>{cafe.introduction}</p>
+        <Link href={story ? "#our-story" : "/story"} prefetch={false} className="scene-link">
           داستان ما{" "}
           <span>
             <ArrowLeft aria-hidden="true" size={18} />

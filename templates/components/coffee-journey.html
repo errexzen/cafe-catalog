@@ -1,0 +1,28 @@
+{% load static %}
+<section id="coffee-journey" class="coffee-journey" aria-labelledby="coffee-journey-title">
+  <h2 id="coffee-journey-title" class="sr-only">از دانه تا فنجان</h2>
+  <ol class="sr-only">
+    {% for key, title, description in coffee_stages %}<li>{{ title }}. {{ description }}</li>{% endfor %}
+  </ol>
+  <div class="coffee-motion" data-gsap="{% static 'vendor/gsap/gsap.min.js' %}"
+       data-scroll-trigger="{% static 'vendor/gsap/ScrollTrigger.min.js' %}">
+    <div class="coffee-sticky" aria-hidden="true">
+      {% for key, title, description in coffee_stages %}
+        <div class="coffee-frame coffee-frame--{{ key }}" data-coffee-frame="{{ key }}">
+          <div class="coffee-frame-photo" data-coffee-photo>
+            {% static 'images/journey-'|add:key|add:'.webp' as stage_image %}
+            {% include "components/photo.html" with src=stage_image alt="" fill=True only %}
+          </div>
+          <div class="coffee-effects">
+            {% if key == 'beans' %}<span data-coffee-bean></span><span data-coffee-bean></span><span data-coffee-bean></span>
+            {% elif key == 'ground' %}<span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span>
+            {% elif key == 'brew' %}<span data-coffee-pour></span>
+            {% elif key == 'serve' %}<span data-coffee-glow></span>{% endif %}
+          </div>
+          <p class="coffee-caption">{{ title }}</p>
+        </div>
+      {% endfor %}
+      <span class="coffee-progress"><span data-coffee-progress></span></span>
+    </div>
+  </div>
+</section>

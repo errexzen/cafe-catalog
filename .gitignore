@@ -187,3 +187,14 @@ cython_debug/
 next-env.d.ts
 *.tsbuildinfo
 !/src/lib/
+
+# BrewNest backend
+.env.*
+!.env.example
+/backend/media/
+/backend/staticfiles/
+/backend/test-artifacts/
+/backend/dumps/
+*.dump
+*.pgdump
+*.sql.gz

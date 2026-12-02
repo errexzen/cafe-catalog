@@ -1,0 +1,14 @@
+{% load brewnest %}
+<section class="cafe-scene scene" aria-labelledby="cafe-title">
+  <div class="scene-photo">
+    {% include "components/photo.html" with src=cafe.hero_image|image_url alt=cafe.hero_image_alt fill=True eager=story only %}
+  </div>
+  <div class="wrap cafe-scene-copy">
+    {% if story %}<h1 id="cafe-title">کافهٔ ما</h1>{% else %}<h2 id="cafe-title">کافهٔ ما</h2>{% endif %}
+    <p>{{ cafe.introduction }}</p>
+    {% url 'website:story' as story_url %}
+    <a href="{% if story %}#our-story{% else %}{{ story_url }}{% endif %}" class="scene-link">
+      داستان ما <span>{% include "components/icon.html" with name="arrow-left" size=18 only %}</span>
+    </a>
+  </div>
+</section>

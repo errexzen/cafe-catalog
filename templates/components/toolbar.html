@@ -1,0 +1,16 @@
+<header class="page-toolbar">
+  <a href="{{ back_url|default:home_url }}" class="icon-button" aria-label="{{ back_label|default:'بازگشت به خانه' }}">
+    {% include "components/icon.html" with name="arrow-right" size=22 only %}
+  </a>
+  {% if title %}<h1>{{ title }}</h1>{% else %}<span></span>{% endif %}
+  {% if search_toggle %}
+    <a class="icon-button" href="{% if show_search %}{{ menu_url }}{% else %}{{ menu_url }}?search=1{% endif %}" data-search-toggle
+       aria-label="{% if show_search %}بستن جست‌وجو{% else %}جست‌وجوی محصولات{% endif %}"
+       aria-expanded="{% if show_search %}true{% else %}false{% endif %}" aria-controls="menu-search">
+      <span data-icon-closed{% if show_search %} hidden{% endif %}>{% include "components/icon.html" with name="search" size=22 only %}</span>
+      <span data-icon-open{% if not show_search %} hidden{% endif %}>{% include "components/icon.html" with name="x" size=22 only %}</span>
+    </a>
+  {% else %}
+    {% include "components/navigation.html" %}
+  {% endif %}
+</header>

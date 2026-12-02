@@ -1,9 +1,11 @@
 import Link from "next/link";
+import type { Photo } from "@/lib/catalog-types";
+import { CatalogImage } from "./catalog-image";
 
-export function Brand() {
+export function Brand({ logo }: { logo?: Photo }) {
   return (
-    <Link href="/" className="brand" dir="ltr">
-      <svg
+    <Link href="/" prefetch={false} className="brand" dir="ltr">
+      {logo?.src ? <CatalogImage photo={logo} className="brand-logo" width={26} height={30} /> : <svg
         aria-hidden="true"
         width="31"
         height="34"
@@ -27,7 +29,7 @@ export function Brand() {
           strokeWidth="1.3"
           strokeLinecap="round"
         />
-      </svg>
+      </svg>}
       <span lang="en">BrewNest</span>
       <span className="sr-only" dir="rtl">
         ، صفحهٔ اصلی
