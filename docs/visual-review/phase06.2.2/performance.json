@@ -1,0 +1,816 @@
+{
+  "emulation": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadMbps": 1.6,
+    "uploadMbps": 0.75,
+    "cache": "disabled"
+  },
+  "medians": {
+    "baseline": {
+      "firstVisibleMenuMs": 991,
+      "lcpMs": 1364,
+      "cls": 0.009344277960029953,
+      "initialTransferredBytes": 381759,
+      "journeyTransferBytes": 437830,
+      "scrollFrameP95Ms": 14,
+      "startupLongTasks": 3,
+      "journeyLongTasks": 0
+    },
+    "polished": {
+      "firstVisibleMenuMs": 931,
+      "lcpMs": 1304,
+      "cls": 0.009344277960029953,
+      "initialTransferredBytes": 376510,
+      "journeyTransferBytes": 446615,
+      "scrollFrameP95Ms": 14,
+      "startupLongTasks": 3,
+      "journeyLongTasks": 0
+    }
+  },
+  "phase0621Historical": {
+    "firstVisibleMenuMs": 1294,
+    "menuVisibleMs": 1559,
+    "lcpMs": 1520,
+    "cls": 0.009337142883162598,
+    "initialTransferredBytes": 381759,
+    "scrollFrameP95Ms": 21
+  },
+  "paired": [
+    {
+      "baseline": {
+        "menuVisibleMs": 1126,
+        "firstVisibleMenuMs": 1012,
+        "lcpMs": 1364,
+        "clsBeforeScroll": 0.009344277960029953,
+        "clsAfterJourney": 0.009344277960029953,
+        "initialLongTasks": [
+          {
+            "startMs": 672,
+            "durationMs": 357
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 381759,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 224,
+            "endMs": 453,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5143,
+        "firstScrollAfterNavigationMs": 3407,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3423,
+            "endMs": 3642,
+            "transferBytes": 10130,
+            "bodyBytes": 9830
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3654,
+            "endMs": 4911,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3655,
+            "endMs": 4689,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3656,
+            "endMs": 4023,
+            "transferBytes": 7998,
+            "bodyBytes": 7698
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3657,
+            "endMs": 4553,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3657,
+            "endMs": 4814,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6657,
+            "endMs": 6951,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6658,
+            "endMs": 7376,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7455,
+            "endMs": 8197,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7456,
+            "endMs": 8516,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 437830,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6657,
+            "endMs": 6951,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7455,
+            "endMs": 8197,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 546,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 21,
+          "framesOver34ms": 0
+        }
+      },
+      "polished": {
+        "menuVisibleMs": 1087,
+        "firstVisibleMenuMs": 931,
+        "lcpMs": 1284,
+        "clsBeforeScroll": 0.009344277960029953,
+        "clsAfterJourney": 0.009344277960029953,
+        "initialLongTasks": [
+          {
+            "startMs": 576,
+            "durationMs": 371
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 376510,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 208,
+            "endMs": 470,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5152,
+        "firstScrollAfterNavigationMs": 3388,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3411,
+            "endMs": 3629,
+            "transferBytes": 11319,
+            "bodyBytes": 11019
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3640,
+            "endMs": 4927,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3641,
+            "endMs": 4721,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3642,
+            "endMs": 4055,
+            "transferBytes": 9624,
+            "bodyBytes": 9324
+          },
+          {
+            "path": "/static/css/coffee-motion.css",
+            "startMs": 3643,
+            "endMs": 3969,
+            "transferBytes": 5970,
+            "bodyBytes": 5670
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3644,
+            "endMs": 4561,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3645,
+            "endMs": 4834,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6669,
+            "endMs": 6972,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6670,
+            "endMs": 7397,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7461,
+            "endMs": 8225,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7462,
+            "endMs": 8571,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 446615,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6669,
+            "endMs": 6972,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7461,
+            "endMs": 8225,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 562,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 35,
+          "framesOver34ms": 1
+        }
+      }
+    },
+    {
+      "polished": {
+        "menuVisibleMs": 1101,
+        "firstVisibleMenuMs": 944,
+        "lcpMs": 1316,
+        "clsBeforeScroll": 0.009344277960029953,
+        "clsAfterJourney": 0.009344277960029953,
+        "initialLongTasks": [
+          {
+            "startMs": 605,
+            "durationMs": 357
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 376510,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 227,
+            "endMs": 453,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5194,
+        "firstScrollAfterNavigationMs": 3421,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3452,
+            "endMs": 3668,
+            "transferBytes": 11319,
+            "bodyBytes": 11019
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3681,
+            "endMs": 4973,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3681,
+            "endMs": 4753,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3682,
+            "endMs": 4107,
+            "transferBytes": 9624,
+            "bodyBytes": 9324
+          },
+          {
+            "path": "/static/css/coffee-motion.css",
+            "startMs": 3683,
+            "endMs": 4010,
+            "transferBytes": 5970,
+            "bodyBytes": 5670
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3685,
+            "endMs": 4612,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3685,
+            "endMs": 4876,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6704,
+            "endMs": 7013,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6705,
+            "endMs": 7442,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7517,
+            "endMs": 8247,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7518,
+            "endMs": 8597,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 446615,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6704,
+            "endMs": 7013,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7517,
+            "endMs": 8247,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 564,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 35,
+          "framesOver34ms": 1
+        }
+      },
+      "baseline": {
+        "menuVisibleMs": 1131,
+        "firstVisibleMenuMs": 986,
+        "lcpMs": 1380,
+        "clsBeforeScroll": 0.009330454884010367,
+        "clsAfterJourney": 0.009330454884010367,
+        "initialLongTasks": [
+          {
+            "startMs": 647,
+            "durationMs": 354
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 381759,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 214,
+            "endMs": 450,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5115,
+        "firstScrollAfterNavigationMs": 3412,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3443,
+            "endMs": 3650,
+            "transferBytes": 10130,
+            "bodyBytes": 9830
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3663,
+            "endMs": 4909,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3664,
+            "endMs": 4707,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3664,
+            "endMs": 4018,
+            "transferBytes": 7998,
+            "bodyBytes": 7698
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3666,
+            "endMs": 4556,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3666,
+            "endMs": 4824,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6625,
+            "endMs": 6936,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6625,
+            "endMs": 7360,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7441,
+            "endMs": 8145,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7442,
+            "endMs": 8483,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 437830,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6625,
+            "endMs": 6936,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7441,
+            "endMs": 8145,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 556,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 28,
+          "framesOver34ms": 0
+        }
+      }
+    },
+    {
+      "baseline": {
+        "menuVisibleMs": 1144,
+        "firstVisibleMenuMs": 991,
+        "lcpMs": 1352,
+        "clsBeforeScroll": 0.009943269015694983,
+        "clsAfterJourney": 0.009943269015694983,
+        "initialLongTasks": [
+          {
+            "startMs": 643,
+            "durationMs": 368
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 381759,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 202,
+            "endMs": 456,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5081,
+        "firstScrollAfterNavigationMs": 3394,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3414,
+            "endMs": 3622,
+            "transferBytes": 10130,
+            "bodyBytes": 9830
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3633,
+            "endMs": 4885,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3634,
+            "endMs": 4663,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3634,
+            "endMs": 4011,
+            "transferBytes": 7998,
+            "bodyBytes": 7698
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3635,
+            "endMs": 4520,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3635,
+            "endMs": 4773,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6592,
+            "endMs": 6894,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6592,
+            "endMs": 7324,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7395,
+            "endMs": 8111,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7396,
+            "endMs": 8452,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 437830,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6592,
+            "endMs": 6894,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7395,
+            "endMs": 8111,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 561,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 28,
+          "framesOver34ms": 0
+        }
+      },
+      "polished": {
+        "menuVisibleMs": 1084,
+        "firstVisibleMenuMs": 928,
+        "lcpMs": 1304,
+        "clsBeforeScroll": 0.009344277960029953,
+        "clsAfterJourney": 0.009344277960029953,
+        "initialLongTasks": [
+          {
+            "startMs": 599,
+            "durationMs": 345
+          }
+        ],
+        "journeyLongTasks": [],
+        "initialTransferredBytes": 376510,
+        "initialResourceCount": 17,
+        "initialJourneyBootstrap": [
+          {
+            "path": "/static/js/coffee-entry.js",
+            "startMs": 214,
+            "endMs": 439,
+            "transferBytes": 1321,
+            "bodyBytes": 1021
+          }
+        ],
+        "readyAfterNavigationMs": 5146,
+        "firstScrollAfterNavigationMs": 3390,
+        "deferredRequests": [
+          {
+            "path": "/static/js/coffee-motion.js",
+            "startMs": 3417,
+            "endMs": 3629,
+            "transferBytes": 11319,
+            "bodyBytes": 11019
+          },
+          {
+            "path": "/static/vendor/gsap/gsap.min.js",
+            "startMs": 3640,
+            "endMs": 4925,
+            "transferBytes": 73656,
+            "bodyBytes": 73356
+          },
+          {
+            "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+            "startMs": 3641,
+            "endMs": 4728,
+            "transferBytes": 44982,
+            "bodyBytes": 44682
+          },
+          {
+            "path": "/static/js/coffee-effects.js",
+            "startMs": 3642,
+            "endMs": 4072,
+            "transferBytes": 9624,
+            "bodyBytes": 9324
+          },
+          {
+            "path": "/static/css/coffee-motion.css",
+            "startMs": 3644,
+            "endMs": 3962,
+            "transferBytes": 5970,
+            "bodyBytes": 5670
+          },
+          {
+            "path": "/static/images/journey/beans.webp",
+            "startMs": 3645,
+            "endMs": 4566,
+            "transferBytes": 33136,
+            "bodyBytes": 32836
+          },
+          {
+            "path": "/static/images/journey/ground.webp",
+            "startMs": 3645,
+            "endMs": 4830,
+            "transferBytes": 54238,
+            "bodyBytes": 53938
+          },
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6661,
+            "endMs": 6959,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/brew.webp",
+            "startMs": 6662,
+            "endMs": 7394,
+            "transferBytes": 64870,
+            "bodyBytes": 64570
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7464,
+            "endMs": 8219,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          },
+          {
+            "path": "/static/images/journey/serve.webp",
+            "startMs": 7464,
+            "endMs": 8556,
+            "transferBytes": 88658,
+            "bodyBytes": 88358
+          }
+        ],
+        "journeyTransferBytes": 446615,
+        "newPlatesBodyBytes": 239702,
+        "motionTextures": [
+          {
+            "path": "/static/images/journey/espresso-texture.webp",
+            "startMs": 6661,
+            "endMs": 6959,
+            "transferBytes": 14974,
+            "bodyBytes": 14674
+          },
+          {
+            "path": "/static/images/journey/latte-crema.webp",
+            "startMs": 7464,
+            "endMs": 8219,
+            "transferBytes": 45188,
+            "bodyBytes": 44888
+          }
+        ],
+        "frames": {
+          "sampleCount": 563,
+          "p50Ms": 7,
+          "p95Ms": 14,
+          "maxMs": 35,
+          "framesOver34ms": 1
+        }
+      }
+    }
+  ]
+}

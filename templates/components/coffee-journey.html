@@ -1,27 +1,57 @@
 {% load static %}
 <section id="coffee-journey" class="coffee-journey" aria-labelledby="coffee-journey-title">
+  <div class="coffee-handoff" aria-hidden="true" hidden></div>
   <h2 id="coffee-journey-title" class="sr-only">از دانه تا فنجان</h2>
   <ol class="sr-only">
     {% for key, title, description in coffee_stages %}<li>{{ title }}. {{ description }}</li>{% endfor %}
   </ol>
-  <div class="coffee-motion" data-gsap="{% static 'vendor/gsap/gsap.min.js' %}"
-       data-scroll-trigger="{% static 'vendor/gsap/ScrollTrigger.min.js' %}">
+  <a class="coffee-skip" href="#home-menu-title">رفتن به دسته‌های منو</a>
+  <div class="coffee-motion" data-controller="{% static 'js/coffee-motion.js' %}"
+       data-motion-css="{% static 'css/coffee-motion.css' %}"
+       data-gsap="{% static 'vendor/gsap/gsap.min.js' %}"
+       data-scroll-trigger="{% static 'vendor/gsap/ScrollTrigger.min.js' %}"
+       data-effects="{% static 'js/coffee-effects.js' %}">
     <div class="coffee-sticky" aria-hidden="true">
       {% for key, title, description in coffee_stages %}
         <div class="coffee-frame coffee-frame--{{ key }}" data-coffee-frame="{{ key }}">
           <div class="coffee-frame-photo" data-coffee-photo>
-            {% static 'images/journey-'|add:key|add:'.webp' as stage_image %}
-            {% include "components/photo.html" with src=stage_image alt="" fill=True only %}
+            {% static 'images/journey-'|add:key|add:'.webp' as still %}
+            {% static 'images/journey/'|add:key|add:'.webp' as plate %}
+            <img class="media-fill" data-journey-still="{{ still }}" alt="" decoding="async" hidden>
+            <noscript><img class="media-fill" src="{{ still }}" alt="" loading="lazy" decoding="async"></noscript>
+            {% if key == 'brew' %}
+              <div class="coffee-photo-plane coffee-brew-plate">
+                <img class="media-fill coffee-motion-plate" data-journey-plate="{{ plate }}" alt="" decoding="async" hidden>
+                <canvas width="704" height="432" data-coffee-receiver></canvas>
+              </div>
+            {% else %}
+              <img class="media-fill coffee-motion-plate" data-journey-plate="{{ plate }}" alt="" decoding="async" hidden>
+            {% endif %}
           </div>
           <div class="coffee-effects">
-            {% if key == 'beans' %}<span data-coffee-bean></span><span data-coffee-bean></span><span data-coffee-bean></span>
-            {% elif key == 'ground' %}<span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span><span data-coffee-dust></span>
-            {% elif key == 'brew' %}<span data-coffee-pour></span>
-            {% elif key == 'serve' %}<span data-coffee-glow></span>{% endif %}
+            {% if key == 'beans' %}
+              <span class="coffee-bean coffee-bean--distant"></span>
+              <span class="coffee-bean coffee-bean--left"></span>
+              <span class="coffee-bean coffee-bean--front"></span>
+              <span class="coffee-bean coffee-bean--near"></span>
+            {% elif key == 'ground' %}
+              <span class="coffee-ground-haze"></span>
+            {% elif key == 'brew' %}
+              {% include "components/coffee-extraction.html" %}
+            {% elif key == 'serve' %}
+              <div class="coffee-photo-plane coffee-foam-plane">
+                <div class="coffee-foam">
+                  <img data-coffee-foam="{% static 'images/journey/latte-crema.webp' %}" alt="" decoding="async" hidden>
+                </div>
+              </div>
+              <span class="coffee-cup-light"></span>
+              <div class="coffee-vapor"><span></span><span></span></div>
+            {% endif %}
           </div>
           <p class="coffee-caption">{{ title }}</p>
         </div>
       {% endfor %}
+      <canvas class="coffee-grains" width="344" height="432"></canvas>
       <span class="coffee-progress"><span data-coffee-progress></span></span>
     </div>
   </div>

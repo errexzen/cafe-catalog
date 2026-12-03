@@ -1,0 +1,279 @@
+{
+  "clientRecording": {
+    "duration": 10.389313,
+    "width": 650,
+    "height": 852,
+    "frames": [
+      0.35,
+      1.02,
+      1.55,
+      2.14,
+      3.54,
+      4.27,
+      4.53,
+      5.48,
+      5.73,
+      6.12,
+      6.59,
+      7.4,
+      8.42,
+      9.42
+    ]
+  },
+  "publicApplication": {
+    "base": "http://127.0.0.1:8000",
+    "routes": {
+      "/": 200,
+      "/menu/": 200,
+      "/menu/coffee/": 200,
+      "/product/iced-caramel-latte/": 200,
+      "/story/": 200,
+      "/gallery/": 200,
+      "/contact/": 200,
+      "/menu/beverages/": 200,
+      "/menu/desserts/": 200,
+      "/menu/food/": 200,
+      "/product/cappuccino/": 200,
+      "/product/espresso/": 200,
+      "/product/berry-hibiscus-cooler/": 200,
+      "/product/lemon-mint-soda/": 200,
+      "/product/chocolate-layer-cake/": 200,
+      "/product/butter-croissant/": 200,
+      "/product/roast-chicken-croissant/": 200,
+      "/product/sourdough-grilled-cheese/": 200
+    },
+    "widths": {
+      "360": 7,
+      "375": 7,
+      "390": 7,
+      "414": 7,
+      "430": 7
+    },
+    "images": {
+      "primaryProducts": 9,
+      "secondary": 1,
+      "ingredients": 4,
+      "categories": 4,
+      "gallery": 6,
+      "cafe": 1,
+      "hero": 1
+    },
+    "animation": {
+      "gsapVersion": "3.15.1",
+      "scripts": [
+        [
+          "/static/vendor/gsap/ScrollTrigger.min.js",
+          200
+        ],
+        [
+          "/static/vendor/gsap/gsap.min.js",
+          200
+        ]
+      ],
+      "stages": [
+        "beans",
+        "ground",
+        "brew",
+        "serve",
+        "ground"
+      ],
+      "reducedMotion": true
+    },
+    "checks": {
+      "drfs": {
+        "endpointCount": 7,
+        "ingredients": 30,
+        "gallery": 6,
+        "cafe": "کافه برونست"
+      },
+      "fonts": [
+        "Estedad Variable",
+        "Estedad Variable",
+        "Vazirmatn Variable",
+        "Vazirmatn Variable"
+      ],
+      "centeredDesktop": true,
+      "search": {
+        "arabicLetterVariant": true,
+        "back": true,
+        "empty": true,
+        "escape": true
+      },
+      "compatibility": {
+        "status": 301,
+        "location": "/product/iced-caramel-latte/"
+      },
+      "notFound": 3,
+      "imageFallback": true,
+      "noApiOrExternalRequests": true,
+      "noJavaScript": true,
+      "adminLogin": 200
+    }
+  },
+  "motion": {
+    "probed": {
+      "360x800": {
+        "stickyDistance": 1056,
+        "entryOpacity": 0.8361,
+        "overflow": false,
+        "stages": 4
+      },
+      "375x812": {
+        "stickyDistance": 1072,
+        "entryOpacity": 0.8352,
+        "overflow": false,
+        "stages": 4
+      },
+      "390x844": {
+        "stickyDistance": 1114,
+        "entryOpacity": 0.8351,
+        "overflow": false,
+        "stages": 4
+      },
+      "414x896": {
+        "stickyDistance": 1183,
+        "entryOpacity": 0.8357,
+        "overflow": false,
+        "stages": 4
+      },
+      "430x932": {
+        "stickyDistance": 1230,
+        "entryOpacity": 0.8359,
+        "overflow": false,
+        "stages": 4
+      }
+    },
+    "samples": {
+      "stages": {
+        "formation": {
+          "bounds": [
+            149,
+            122,
+            219,
+            264
+          ],
+          "count": 280,
+          "signature": 368374
+        },
+        "burst": {
+          "bounds": [
+            50,
+            0,
+            321,
+            240
+          ],
+          "count": 636,
+          "signature": 717588
+        },
+        "settling": {
+          "bounds": [
+            30,
+            101,
+            332,
+            282
+          ],
+          "count": 556,
+          "signature": 634787
+        }
+      },
+      "early": {
+        "bounds": [
+          63,
+          15,
+          93,
+          175
+        ],
+        "count": 2870,
+        "signature": 5974698
+      },
+      "pour": {
+        "bounds": [
+          63,
+          15,
+          93,
+          527
+        ],
+        "count": 5394,
+        "signature": 12568081
+      },
+      "reverse": {
+        "bounds": [
+          63,
+          15,
+          93,
+          527
+        ],
+        "count": 5418,
+        "signature": 12603229
+      },
+      "foamEarly": 11.0057,
+      "foamLate": 142,
+      "registeredAtResizePx": 0.017006002976394225,
+      "nativeTouch": true
+    },
+    "fallbacks": {
+      "reduced": true,
+      "noJavascript": true,
+      "textureFailure": true,
+      "menuAccess": true
+    }
+  },
+  "dataPreservation": {
+    "database": true,
+    "postgresql_version": true,
+    "models": true,
+    "auth_sha256": true,
+    "media_sha256": true,
+    "migrations": true,
+    "products": 9,
+    "categories": 4,
+    "media_files": 25,
+    "active_superusers": 1
+  },
+  "recordingPlayback": {
+    "baseline": {
+      "width": 390,
+      "height": 844,
+      "duration": 22.88,
+      "samples": [
+        1,
+        4.7,
+        6.6,
+        9.9,
+        10.8,
+        12.8,
+        15.8,
+        17.6,
+        20.8,
+        22
+      ]
+    },
+    "corrected": {
+      "width": 390,
+      "height": 844,
+      "duration": 22.16,
+      "samples": [
+        1,
+        4.7,
+        6.6,
+        9.9,
+        10.8,
+        12.8,
+        15.8,
+        17.6,
+        20.8,
+        22
+      ]
+    }
+  },
+  "approvedHeroSource": {
+    "templates/components/home-hero.html": true,
+    "static/js/home-hero.js": true
+  },
+  "django": {
+    "testsPassed": 28,
+    "systemCheckPassed": true,
+    "migrationChanges": false,
+    "postgresqlTestIsolation": true
+  }
+}

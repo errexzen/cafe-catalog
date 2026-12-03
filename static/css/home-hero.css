@@ -38,14 +38,15 @@
 
 .hero-art img {
   object-position: center bottom;
-  transform: translateY(calc(var(--hero-progress) * 1.9rem));
+  transform: translateY(calc(var(--hero-progress) * 1.4rem)) scale(calc(1 + var(--hero-progress) * 0.055));
+  transform-origin: 50% 77%;
 }
 
 .hero::after {
   z-index: 0;
   background:
-    linear-gradient(0deg, #080705 0%, #080705a6 4%, transparent 16%),
-    radial-gradient(ellipse at 2% 37%, #09060488, transparent 57%);
+    linear-gradient(0deg, #0d0906 0%, #0c080695 5%, transparent 17%),
+    radial-gradient(ellipse 73% 37% at 8% 49%, #080503e0 5%, #08050392 46%, transparent 94%);
 }
 
 .hero--custom .hero-art img {
@@ -91,13 +92,24 @@
 }
 
 .hero-description {
+  position: relative;
+  isolation: isolate;
   max-inline-size: 13rem;
   margin-inline-start: auto;
   margin-block: 0.82rem 1rem;
   color: #eadfd4;
   font-size: 0.98rem;
   line-height: 1.7;
-  text-shadow: 0 1px 6px #000;
+  text-shadow: 0 1px 3px #070403, 0 2px 12px #080403;
+}
+
+.hero-description::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.75rem -1.3rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 54% 51%, #0a0503bf 9%, #0a050375 46%, transparent 76%);
 }
 
 .hero-copy .button-primary {
@@ -153,21 +165,21 @@
 }
 
 .hero-vapor {
-  inset: 5% 4% 32.7% 26%;
-  transform: translateY(calc(var(--hero-progress) * 3.4rem));
+  inset: 6% 14% max(32%, min(68.8vw, 22rem)) 35%;
+  transform: translateY(calc(var(--hero-progress) * 1.65rem));
 }
 
 .hero-vapor-wisp {
   inset: 0;
-  background: url("../images/hero/steam.webp") center bottom / 100% 100% no-repeat;
-  mask-image: linear-gradient(0deg, #000 21%, #000c 50%, #000 74%, transparent);
+  background: url("../images/hero/vapor-fine.webp") center bottom / 100% 100% no-repeat;
+  mask-image: linear-gradient(0deg, #000 6%, #000b 41%, #0008 67%, transparent 98%);
   transform-origin: 50% 98%;
-  opacity: 0.59;
+  opacity: 0.37;
 }
 
 .hero-vapor-wisp--echo {
-  transform: translate(4%, -5%) scale(0.83, 1.06) skewX(-5deg);
-  opacity: 0.19;
+  transform: translate(6%, -9%) scale(0.63, 1.09) skewX(8deg);
+  opacity: 0.14;
 }
 
 .hero-bean {
@@ -182,6 +194,7 @@
 .hero-bean > span {
   inset: 0;
   background: var(--bean-photo) center / contain no-repeat;
+  filter: blur(var(--bean-focus, 0.18px)) brightness(var(--bean-light, 0.82)) drop-shadow(0 1px 1.4px #180b04a8);
 }
 
 .hero-bean--high {
@@ -194,6 +207,7 @@
   --bean-photo: url("../images/hero/bean-profile.webp");
   --bean-x: 88%; --bean-y: 25.4%; --bean-size: 6%; --bean-tilt: -23deg; --bean-opacity: 0.7;
   --bean-parallax: 1.3rem; --bean-drift: -5px; --bean-lift: -0.3rem; --bean-turn: -9deg; --bean-loop: 12.5s;
+  --bean-focus: 0.7px; --bean-light: 0.65;
 }
 
 .hero-bean--far {
@@ -212,12 +226,14 @@
   --bean-photo: url("../images/hero/bean-angle.webp");
   --bean-x: 67%; --bean-y: 54.2%; --bean-size: 7%; --bean-tilt: 32deg; --bean-opacity: 0.79;
   --bean-parallax: 1.9rem; --bean-drift: -3px; --bean-turn: -6deg; --bean-loop: 13s;
+  --bean-focus: 0.54px; --bean-light: 0.7;
 }
 
 .hero-bean--near {
   --bean-photo: url("../images/hero/bean-profile.webp");
   --bean-x: 76%; --bean-y: 57.8%; --bean-size: 13%; --bean-tilt: 14deg;
   --bean-parallax: 4.7rem; --bean-drift: -5px; --bean-lift: -0.7rem; --bean-turn: 12deg; --bean-loop: 10.8s;
+  --bean-focus: 0px; --bean-light: 0.89;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -262,15 +278,15 @@
 }
 
 @keyframes hero-steam-rise {
-  0%, 100% { opacity: 0.59; transform: translate(0, 0) scale(1) skewX(0); }
-  35% { opacity: 0.73; transform: translate(-1%, -2.6%) scale(1.01, 1.03) skewX(-3deg); }
-  68% { opacity: 0.46; transform: translate(0.7%, -5%) scale(1.08, 1.06) skewX(3deg); }
+  0%, 100% { opacity: 0.34; transform: translate(0, 0) scale(0.92, 1) skewX(-5deg); }
+  35% { opacity: 0.44; transform: translate(-1%, -2.6%) scale(0.84, 1.06) skewX(-10deg); }
+  68% { opacity: 0.26; transform: translate(2%, -5%) scale(1, 1.08) skewX(4deg); }
 }
 
 @keyframes hero-steam-echo {
-  0%, 100% { opacity: 0.17; transform: translate(4%, -2%) scale(0.83, 1.04) skewX(-4deg); }
-  45% { opacity: 0.26; transform: translate(0, -7%) scale(0.96, 1.1) skewX(6deg); }
-  72% { opacity: 0.11; transform: translate(-2%, -10%) scale(1.04, 1.14) skewX(2deg); }
+  0%, 100% { opacity: 0.11; transform: translate(6%, -3%) scale(0.62, 1.04) skewX(10deg); }
+  45% { opacity: 0.18; transform: translate(5%, -8%) scale(0.70, 1.13) skewX(1deg); }
+  72% { opacity: 0.06; transform: translate(0%, -13%) scale(0.86, 1.17) skewX(-12deg); }
 }
 
 @keyframes hero-bean-float {

@@ -1,0 +1,309 @@
+{
+  "clientRecording": {
+    "duration": 9.151979,
+    "width": 648,
+    "height": 854,
+    "frames": [
+      0.35,
+      1.02,
+      1.55,
+      2.14,
+      2.8,
+      3.28,
+      3.72,
+      4.13,
+      4.53,
+      5,
+      5.48,
+      5.73,
+      6.12,
+      6.59,
+      7.4,
+      8.42
+    ]
+  },
+  "publicApplication": {
+    "base": "http://127.0.0.1:8000",
+    "routes": {
+      "/": 200,
+      "/menu/": 200,
+      "/menu/coffee/": 200,
+      "/product/iced-caramel-latte/": 200,
+      "/story/": 200,
+      "/gallery/": 200,
+      "/contact/": 200,
+      "/menu/beverages/": 200,
+      "/menu/desserts/": 200,
+      "/menu/food/": 200,
+      "/product/cappuccino/": 200,
+      "/product/espresso/": 200,
+      "/product/berry-hibiscus-cooler/": 200,
+      "/product/lemon-mint-soda/": 200,
+      "/product/chocolate-layer-cake/": 200,
+      "/product/butter-croissant/": 200,
+      "/product/roast-chicken-croissant/": 200,
+      "/product/sourdough-grilled-cheese/": 200
+    },
+    "widths": {
+      "360": 7,
+      "375": 7,
+      "390": 7,
+      "414": 7,
+      "430": 7
+    },
+    "images": {
+      "primaryProducts": 9,
+      "secondary": 1,
+      "ingredients": 4,
+      "categories": 4,
+      "gallery": 6,
+      "cafe": 1,
+      "hero": 1
+    },
+    "animation": {
+      "gsapVersion": "3.15.1",
+      "scripts": [
+        [
+          "/static/vendor/gsap/ScrollTrigger.min.js",
+          200
+        ],
+        [
+          "/static/vendor/gsap/gsap.min.js",
+          200
+        ]
+      ],
+      "stages": [
+        "beans",
+        "ground",
+        "brew",
+        "serve",
+        "ground"
+      ],
+      "reducedMotion": true
+    },
+    "checks": {
+      "drfs": {
+        "endpointCount": 7,
+        "ingredients": 30,
+        "gallery": 6,
+        "cafe": "کافه برونست"
+      },
+      "fonts": [
+        "Estedad Variable",
+        "Estedad Variable",
+        "Vazirmatn Variable",
+        "Vazirmatn Variable"
+      ],
+      "centeredDesktop": true,
+      "search": {
+        "arabicLetterVariant": true,
+        "back": true,
+        "empty": true,
+        "escape": true
+      },
+      "compatibility": {
+        "status": 301,
+        "location": "/product/iced-caramel-latte/"
+      },
+      "notFound": 3,
+      "imageFallback": true,
+      "noApiOrExternalRequests": true,
+      "noJavaScript": true,
+      "adminLogin": 200
+    }
+  },
+  "motion": {
+    "probed": {
+      "360x800": {
+        "stickyDistance": 1056,
+        "entryOpacity": 0.578,
+        "overflow": false,
+        "stages": 4
+      },
+      "375x812": {
+        "stickyDistance": 1072,
+        "entryOpacity": 0.5781,
+        "overflow": false,
+        "stages": 4
+      },
+      "390x844": {
+        "stickyDistance": 1114,
+        "entryOpacity": 0.5781,
+        "overflow": false,
+        "stages": 4
+      },
+      "414x896": {
+        "stickyDistance": 1183,
+        "entryOpacity": 0.5781,
+        "overflow": false,
+        "stages": 4
+      },
+      "430x932": {
+        "stickyDistance": 1230,
+        "entryOpacity": 0.5781,
+        "overflow": false,
+        "stages": 4
+      }
+    },
+    "samples": {
+      "stages": {
+        "formation": {
+          "bounds": [
+            108,
+            174,
+            231,
+            327
+          ],
+          "count": 693,
+          "signature": 1443919,
+          "scroll": 1071,
+          "progress": 0.20377019748653502
+        },
+        "burst": {
+          "bounds": [
+            29,
+            1,
+            290,
+            329
+          ],
+          "count": 1862,
+          "signature": 4127566,
+          "scroll": 1214,
+          "progress": 0.33213644524236985
+        },
+        "settling": {
+          "bounds": [
+            11,
+            116,
+            343,
+            327
+          ],
+          "count": 1184,
+          "signature": 2296527,
+          "scroll": 1361,
+          "progress": 0.46409335727109513
+        }
+      },
+      "early": {
+        "bounds": [
+          64,
+          15,
+          93,
+          135
+        ],
+        "count": 2326,
+        "signature": 5055524,
+        "scroll": 1470,
+        "progress": 0.5619389587073609
+      },
+      "pour": {
+        "bounds": [
+          64,
+          15,
+          93,
+          400
+        ],
+        "count": 4597,
+        "signature": 11018426,
+        "scroll": 1586,
+        "progress": 0.6660682226211849
+      },
+      "reverse": {
+        "bounds": [
+          64,
+          15,
+          93,
+          400
+        ],
+        "count": 4674,
+        "signature": 11280045,
+        "scroll": 1586,
+        "progress": 0.6660682226211849
+      },
+      "foamEarly": 10.1803,
+      "foamLate": 142,
+      "registeredAtResizePx": 0.018041525349693877,
+      "nativeTouch": true,
+      "menuCardEntrancePx": 3.5251,
+      "categoryNavigation": true
+    },
+    "fallbacks": {
+      "reduced": true,
+      "noJavascript": true,
+      "textureFailure": true,
+      "styleFailure": true,
+      "menuAccess": true
+    }
+  },
+  "shortViewport": {
+    "width": 512,
+    "height": 675,
+    "stickyDistance": 891,
+    "allStages": true,
+    "overflow": false,
+    "reducedMotion": true,
+    "directMenu": true
+  },
+  "dataPreservation": {
+    "database": true,
+    "postgresql_version": true,
+    "models": true,
+    "auth_sha256": true,
+    "media_sha256": true,
+    "migrations": true,
+    "products": 9,
+    "categories": 4,
+    "media_files": 25,
+    "active_superusers": 1
+  },
+  "recordingPlayback": {
+    "baseline": {
+      "width": 390,
+      "height": 844,
+      "duration": 23.76,
+      "samples": [
+        1,
+        4.4,
+        6.4,
+        7.3,
+        9.2,
+        12.3,
+        14.2,
+        17.1,
+        19.9,
+        22.1,
+        23
+      ]
+    },
+    "polished": {
+      "width": 390,
+      "height": 844,
+      "duration": 23.72,
+      "samples": [
+        1,
+        4.4,
+        6.4,
+        7.3,
+        9.2,
+        12.3,
+        14.2,
+        17.1,
+        19.9,
+        22.1,
+        23
+      ]
+    }
+  },
+  "approvedHeroAndCategorySource": {
+    "templates/components/home-hero.html": true,
+    "static/css/home-hero.css": true,
+    "static/js/home-hero.js": true,
+    "templates/components/category-grid.html": true
+  },
+  "django": {
+    "testsPassed": 28,
+    "systemCheckPassed": true,
+    "migrationChanges": false,
+    "postgresqlTestIsolation": true
+  }
+}

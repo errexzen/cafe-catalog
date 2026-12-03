@@ -1,0 +1,278 @@
+{
+  "emulation": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "cpuSlowdown": 4,
+    "latencyMs": 150,
+    "downloadMbps": 1.6,
+    "uploadMbps": 0.75,
+    "cache": "disabled"
+  },
+  "medians": {
+    "menuVisibleMs": 1178,
+    "lcpMs": 2228,
+    "cls": 0.009291856987126932,
+    "initialTransferredBytes": 412927,
+    "scrollFrameP95Ms": 14
+  },
+  "phase061Historical": {
+    "menuVisibleMs": 1166,
+    "lcpMs": 2320,
+    "cls": 0.009291856987126932,
+    "longTasks": 0,
+    "scrollFrameP95Ms": 21,
+    "frameMeasurementRegion": "phase 06.1 hero only"
+  },
+  "runs": [
+    {
+      "menuVisibleMs": 1178,
+      "lcpMs": 2376,
+      "clsBeforeScroll": 0.009280674194949198,
+      "clsAfterJourney": 0.009280674194949198,
+      "initialLongTasks": [],
+      "journeyLongTasks": [],
+      "initialTransferredBytes": 412927,
+      "initialResourceCount": 17,
+      "initialJourneyBootstrap": [
+        {
+          "path": "/static/js/coffee-motion.js",
+          "startMs": 221,
+          "endMs": 589,
+          "transferBytes": 7837,
+          "bodyBytes": 7537
+        }
+      ],
+      "readyAfterNavigationMs": 5055,
+      "firstScrollAfterNavigationMs": 3595,
+      "deferredRequests": [
+        {
+          "path": "/static/vendor/gsap/gsap.min.js",
+          "startMs": 3635,
+          "endMs": 4865,
+          "transferBytes": 73656,
+          "bodyBytes": 73356
+        },
+        {
+          "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+          "startMs": 3636,
+          "endMs": 4656,
+          "transferBytes": 44982,
+          "bodyBytes": 44682
+        },
+        {
+          "path": "/static/js/coffee-effects.js",
+          "startMs": 3637,
+          "endMs": 3929,
+          "transferBytes": 5165,
+          "bodyBytes": 4865
+        },
+        {
+          "path": "/static/images/journey/beans.webp",
+          "startMs": 3639,
+          "endMs": 4498,
+          "transferBytes": 33136,
+          "bodyBytes": 32836
+        },
+        {
+          "path": "/static/images/journey/ground.webp",
+          "startMs": 3640,
+          "endMs": 4766,
+          "transferBytes": 54238,
+          "bodyBytes": 53938
+        },
+        {
+          "path": "/static/images/journey/brew.webp",
+          "startMs": 6569,
+          "endMs": 7220,
+          "transferBytes": 64870,
+          "bodyBytes": 64570
+        },
+        {
+          "path": "/static/images/journey/serve.webp",
+          "startMs": 7362,
+          "endMs": 8178,
+          "transferBytes": 88658,
+          "bodyBytes": 88358
+        }
+      ],
+      "journeyTransferBytes": 364705,
+      "newPlatesBodyBytes": 239702,
+      "frames": {
+        "sampleCount": 595,
+        "p50Ms": 7,
+        "p95Ms": 7,
+        "maxMs": 14,
+        "framesOver34ms": 0
+      }
+    },
+    {
+      "menuVisibleMs": 1176,
+      "lcpMs": 2220,
+      "clsBeforeScroll": 0.009291856987126932,
+      "clsAfterJourney": 0.009291856987126932,
+      "initialLongTasks": [],
+      "journeyLongTasks": [],
+      "initialTransferredBytes": 412927,
+      "initialResourceCount": 17,
+      "initialJourneyBootstrap": [
+        {
+          "path": "/static/js/coffee-motion.js",
+          "startMs": 219,
+          "endMs": 575,
+          "transferBytes": 7837,
+          "bodyBytes": 7537
+        }
+      ],
+      "readyAfterNavigationMs": 4982,
+      "firstScrollAfterNavigationMs": 3585,
+      "deferredRequests": [
+        {
+          "path": "/static/vendor/gsap/gsap.min.js",
+          "startMs": 3612,
+          "endMs": 4855,
+          "transferBytes": 73656,
+          "bodyBytes": 73356
+        },
+        {
+          "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+          "startMs": 3613,
+          "endMs": 4638,
+          "transferBytes": 44982,
+          "bodyBytes": 44682
+        },
+        {
+          "path": "/static/js/coffee-effects.js",
+          "startMs": 3614,
+          "endMs": 3901,
+          "transferBytes": 5165,
+          "bodyBytes": 4865
+        },
+        {
+          "path": "/static/images/journey/beans.webp",
+          "startMs": 3615,
+          "endMs": 4489,
+          "transferBytes": 33136,
+          "bodyBytes": 32836
+        },
+        {
+          "path": "/static/images/journey/ground.webp",
+          "startMs": 3615,
+          "endMs": 4753,
+          "transferBytes": 54238,
+          "bodyBytes": 53938
+        },
+        {
+          "path": "/static/images/journey/brew.webp",
+          "startMs": 6492,
+          "endMs": 7167,
+          "transferBytes": 64870,
+          "bodyBytes": 64570
+        },
+        {
+          "path": "/static/images/journey/serve.webp",
+          "startMs": 7293,
+          "endMs": 8084,
+          "transferBytes": 88658,
+          "bodyBytes": 88358
+        }
+      ],
+      "journeyTransferBytes": 364705,
+      "newPlatesBodyBytes": 239702,
+      "frames": {
+        "sampleCount": 554,
+        "p50Ms": 7,
+        "p95Ms": 14,
+        "maxMs": 28,
+        "framesOver34ms": 0
+      }
+    },
+    {
+      "menuVisibleMs": 1546,
+      "lcpMs": 2228,
+      "clsBeforeScroll": 0.009291856987126932,
+      "clsAfterJourney": 0.009291856987126932,
+      "initialLongTasks": [
+        {
+          "startMs": 2519,
+          "durationMs": 103
+        }
+      ],
+      "journeyLongTasks": [],
+      "initialTransferredBytes": 412927,
+      "initialResourceCount": 17,
+      "initialJourneyBootstrap": [
+        {
+          "path": "/static/js/coffee-motion.js",
+          "startMs": 260,
+          "endMs": 612,
+          "transferBytes": 7837,
+          "bodyBytes": 7537
+        }
+      ],
+      "readyAfterNavigationMs": 5303,
+      "firstScrollAfterNavigationMs": 3767,
+      "deferredRequests": [
+        {
+          "path": "/static/vendor/gsap/gsap.min.js",
+          "startMs": 3846,
+          "endMs": 5094,
+          "transferBytes": 73656,
+          "bodyBytes": 73356
+        },
+        {
+          "path": "/static/vendor/gsap/ScrollTrigger.min.js",
+          "startMs": 3848,
+          "endMs": 4878,
+          "transferBytes": 44982,
+          "bodyBytes": 44682
+        },
+        {
+          "path": "/static/js/coffee-effects.js",
+          "startMs": 3850,
+          "endMs": 4136,
+          "transferBytes": 5165,
+          "bodyBytes": 4865
+        },
+        {
+          "path": "/static/images/journey/beans.webp",
+          "startMs": 3853,
+          "endMs": 4731,
+          "transferBytes": 33136,
+          "bodyBytes": 32836
+        },
+        {
+          "path": "/static/images/journey/ground.webp",
+          "startMs": 3853,
+          "endMs": 5004,
+          "transferBytes": 54238,
+          "bodyBytes": 53938
+        },
+        {
+          "path": "/static/images/journey/brew.webp",
+          "startMs": 6819,
+          "endMs": 7464,
+          "transferBytes": 64870,
+          "bodyBytes": 64570
+        },
+        {
+          "path": "/static/images/journey/serve.webp",
+          "startMs": 7616,
+          "endMs": 8410,
+          "transferBytes": 88658,
+          "bodyBytes": 88358
+        }
+      ],
+      "journeyTransferBytes": 364705,
+      "newPlatesBodyBytes": 239702,
+      "frames": {
+        "sampleCount": 530,
+        "p50Ms": 7,
+        "p95Ms": 14,
+        "maxMs": 35,
+        "framesOver34ms": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "distance": 1114,
+  "timestamps": {
+    "entry": 4.7,
+    "beans": 5.7,
+    "beans-ground": 6.7,
+    "ground": 7.6,
+    "ground-brew": 8.6,
+    "brew-forming": 9.9,
+    "brew": 10.9,
+    "brew-serve": 11.9,
+    "latte-reveal": 12.9,
+    "latte": 13.9,
+    "release": 14.9,
+    "normal scrolling": 15.9,
+    "fast reverse": 17.7,
+    "fast forward": 18.7,
+    "reverse extraction": 20.1,
+    "reduced motion": 21,
+    "menu access": 22.2
+  },
+  "slowAndFast": true,
+  "reverse": true,
+  "reducedMotion": true
+}

@@ -1,0 +1,206 @@
+.coffee-handoff {
+  position: absolute;
+  z-index: 1;
+  inset: -2.6vh 0 auto;
+  block-size: min(9vh, 4.65rem);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.coffee-handoff::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #1a100a25, #4a2d161a 41%, #160b0688),
+    url("../images/hero/latte-on-slate.webp") center bottom / 100% auto no-repeat;
+  mask-image: linear-gradient(180deg, transparent, #000d 27%, #000a 48%, transparent 94%);
+}
+
+.hero--custom + .coffee-journey .coffee-handoff {
+  background: radial-gradient(ellipse at 32% 26%, #4127189e, transparent 70%);
+}
+
+.hero--custom + .coffee-journey .coffee-handoff::before { content: none; }
+
+.coffee-motion[data-animated="true"] .coffee-frame[data-plate="motion"] .coffee-motion-plate,
+.coffee-motion[data-animated="true"] .coffee-frame[data-plate="motion"] .coffee-brew-plate { display: block; }
+
+.coffee-frame--brew:not([data-plate="motion"]) .coffee-liquid { display: none; }
+
+.coffee-motion[data-animated="true"] .coffee-sticky {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.coffee-motion[data-animated="true"] .coffee-frame {
+  position: absolute;
+  inset: 0;
+  block-size: auto;
+  --coffee-matte: radial-gradient(ellipse at var(--coffee-reveal-origin, 50% 63%), #000 calc(var(--coffee-reveal, 140%) - 27%), transparent var(--coffee-reveal, 140%));
+  mask-image: var(--coffee-mask, none);
+}
+
+.coffee-frame--brew { --coffee-reveal-origin: 50% 39%; }
+.coffee-frame--serve { --coffee-reveal-origin: 51% 64%; }
+
+.coffee-motion[data-animated="true"] .coffee-caption {
+  padding-block-end: max(4.5rem, calc(env(safe-area-inset-bottom) + 2.8rem));
+}
+
+.coffee-motion[data-animated="true"] .coffee-effects,
+.coffee-motion[data-animated="true"] .coffee-grains,
+.coffee-motion[data-animated="true"] .coffee-progress { display: block; }
+
+.coffee-grains {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 10%;
+  inline-size: min(96%, 27rem);
+  block-size: 75%;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.coffee-progress {
+  position: absolute;
+  inset-inline: 38%;
+  inset-block-end: max(2.6rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+  block-size: 2px;
+  overflow: hidden;
+  background: #e8c69f40;
+  border-radius: 99px;
+}
+
+.coffee-progress span {
+  display: block;
+  block-size: 100%;
+  background: var(--color-amber);
+  transform-origin: right center;
+}
+
+.coffee-bean {
+  position: absolute;
+  inset-block-start: var(--bean-top);
+  left: var(--bean-left);
+  inline-size: var(--bean-size);
+  aspect-ratio: 1;
+  opacity: var(--bean-alpha, 1);
+  background: var(--bean-art) center / contain no-repeat;
+  filter: brightness(var(--bean-light, 0.84));
+}
+
+.coffee-bean--distant {
+  --bean-top: 12.5%;
+  --bean-left: 56%;
+  --bean-size: 6%;
+  --bean-alpha: 0.61;
+  --bean-light: 0.57;
+  --bean-art: url("../images/hero/bean-profile.webp");
+  filter: brightness(var(--bean-light)) blur(0.8px);
+}
+
+.coffee-bean--left {
+  --bean-top: 24%;
+  --bean-left: 18%;
+  --bean-size: 13%;
+  --bean-art: url("../images/hero/bean-angle.webp");
+}
+
+.coffee-bean--front {
+  --bean-top: 42%;
+  --bean-left: 33%;
+  --bean-size: 22%;
+  --bean-light: 0.92;
+  --bean-art: url("../images/hero/bean-front.webp");
+}
+
+.coffee-bean--near {
+  --bean-top: 49%;
+  --bean-left: 73%;
+  --bean-size: 21%;
+  --bean-alpha: 0.76;
+  --bean-art: url("../images/hero/bean-profile.webp");
+  filter: brightness(0.71) blur(0.45px);
+}
+
+.coffee-ground-haze {
+  position: absolute;
+  inset: 19% 1% 20%;
+  opacity: 0;
+  transform-origin: 50% 87%;
+  background:
+    radial-gradient(ellipse at 53% 79%, #88522969 0%, #693e273f 37%, transparent 71%),
+    radial-gradient(ellipse at 35% 47%, #9d5a284b 5%, transparent 57%);
+}
+
+.coffee-photo-plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: max(100%, calc(var(--coffee-view) * 878 / 1560));
+  aspect-ratio: 878 / 1560;
+  transform: translate(-50%, -50%);
+}
+
+.coffee-brew-plate .coffee-motion-plate {
+  mask-image: linear-gradient(180deg, #000 51%, #000c 59%, transparent 74%);
+}
+
+.coffee-brew-plate canvas {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% * 808 / 1560);
+  inline-size: 100%;
+  block-size: calc(100% * 540 / 1560);
+  mask-image: linear-gradient(180deg, transparent, #000 27%);
+}
+
+.coffee-liquid canvas {
+  position: absolute;
+  left: calc(100% * 306 / 878);
+  top: calc(100% * 428 / 1560);
+  inline-size: calc(100% * 278 / 878);
+  block-size: calc(100% * 712 / 1560);
+}
+
+.coffee-foam {
+  position: absolute;
+  left: calc(100% * 67 / 878);
+  top: calc(100% * 584 / 1560);
+  inline-size: calc(100% * 672 / 878);
+  block-size: calc(100% * 363 / 1560);
+  mask-image: radial-gradient(ellipse closest-side at 50% 50%, #000 84%, transparent);
+}
+
+.coffee-foam img {
+  inline-size: 100%;
+  block-size: 100%;
+  mask-image: radial-gradient(ellipse at 51% 30%, transparent calc(var(--coffee-foam, 0%) - 19%), #000 var(--coffee-foam, 0%));
+}
+
+.coffee-cup-light {
+  position: absolute;
+  inset: 18% 0 10%;
+  background: radial-gradient(ellipse at 48% 54%, #bc742e38, transparent 63%);
+  mix-blend-mode: screen;
+}
+
+.coffee-vapor {
+  position: absolute;
+  inset: 12% 25% 52% 28%;
+}
+
+.coffee-vapor span {
+  position: absolute;
+  inset: 0;
+  background: url("../images/hero/vapor-fine.webp") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(0deg, #000b 5%, #0009 38%, #0004 69%, transparent);
+  transform-origin: 50% 96%;
+}
+
+

@@ -1,0 +1,364 @@
+{
+  "publicApplication": {
+    "base": "http://127.0.0.1:8000",
+    "routes": {
+      "/": 200,
+      "/menu/": 200,
+      "/menu/coffee/": 200,
+      "/product/iced-caramel-latte/": 200,
+      "/story/": 200,
+      "/gallery/": 200,
+      "/contact/": 200,
+      "/menu/beverages/": 200,
+      "/menu/desserts/": 200,
+      "/menu/food/": 200,
+      "/product/cappuccino/": 200,
+      "/product/espresso/": 200,
+      "/product/berry-hibiscus-cooler/": 200,
+      "/product/lemon-mint-soda/": 200,
+      "/product/chocolate-layer-cake/": 200,
+      "/product/butter-croissant/": 200,
+      "/product/roast-chicken-croissant/": 200,
+      "/product/sourdough-grilled-cheese/": 200
+    },
+    "widths": {
+      "360": 7,
+      "375": 7,
+      "390": 7,
+      "414": 7,
+      "430": 7
+    },
+    "images": {
+      "primaryProducts": 9,
+      "secondary": 1,
+      "ingredients": 4,
+      "categories": 4,
+      "gallery": 6,
+      "cafe": 1,
+      "hero": 1
+    },
+    "animation": {
+      "gsapVersion": "3.15.1",
+      "scripts": [
+        [
+          "/static/vendor/gsap/ScrollTrigger.min.js",
+          200
+        ],
+        [
+          "/static/vendor/gsap/gsap.min.js",
+          200
+        ]
+      ],
+      "stages": [
+        "beans",
+        "ground",
+        "brew",
+        "serve",
+        "ground"
+      ],
+      "reducedMotion": true
+    },
+    "checks": {
+      "drfs": {
+        "endpointCount": 7,
+        "ingredients": 30,
+        "gallery": 6,
+        "cafe": "کافه برونست"
+      },
+      "fonts": [
+        "Estedad Variable",
+        "Estedad Variable",
+        "Vazirmatn Variable",
+        "Vazirmatn Variable"
+      ],
+      "centeredDesktop": true,
+      "search": {
+        "arabicLetterVariant": true,
+        "back": true,
+        "empty": true,
+        "escape": true
+      },
+      "compatibility": {
+        "status": 301,
+        "location": "/product/iced-caramel-latte/"
+      },
+      "notFound": 3,
+      "imageFallback": true,
+      "noApiOrExternalRequests": true,
+      "noJavaScript": true,
+      "adminLogin": 200
+    }
+  },
+  "journey": {
+    "recording": {
+      "pinDistancePx": 1114,
+      "menuTopDeltaPx": 0,
+      "timestamps": {
+        "beans": 4.3,
+        "beans-ground": 5.6,
+        "ground": 6.8,
+        "ground-brew": 8,
+        "brew-forming": 9.3,
+        "brew": 10.5,
+        "brew-serve": 11.7,
+        "serve": 13,
+        "released to normal homepage scrolling": 14.5,
+        "reverse stage and liquid states matched": 20.1,
+        "reduced motion stills": 20.7,
+        "immediate menu access": 22.3
+      },
+      "frames": {
+        "beans": {
+          "reveal": [
+            140,
+            null,
+            null,
+            null
+          ],
+          "grainPixels": 41,
+          "streamPathLength": 0
+        },
+        "beans-ground": {
+          "reveal": [
+            140,
+            64.4868,
+            null,
+            null
+          ],
+          "grainPixels": 403,
+          "streamPathLength": 0
+        },
+        "ground": {
+          "reveal": [
+            140,
+            140,
+            null,
+            null
+          ],
+          "grainPixels": 455,
+          "streamPathLength": 0
+        },
+        "ground-brew": {
+          "reveal": [
+            140,
+            140,
+            56.1174,
+            null
+          ],
+          "grainPixels": 0,
+          "streamPathLength": 0
+        },
+        "brew-forming": {
+          "reveal": [
+            140,
+            140,
+            140,
+            null
+          ],
+          "grainPixels": 0,
+          "streamPathLength": 457
+        },
+        "brew": {
+          "reveal": [
+            140,
+            140,
+            140,
+            null
+          ],
+          "grainPixels": 0,
+          "streamPathLength": 471
+        },
+        "brew-serve": {
+          "reveal": [
+            140,
+            140,
+            140,
+            69.5303
+          ],
+          "grainPixels": 0,
+          "streamPathLength": 471
+        },
+        "serve": {
+          "reveal": [
+            140,
+            140,
+            140,
+            140
+          ],
+          "grainPixels": 0,
+          "streamPathLength": 471
+        }
+      },
+      "reversible": true,
+      "reducedMotion": true
+    },
+    "mobile": {
+      "360x800": {
+        "stages": 4,
+        "pinDistancePx": 1056
+      },
+      "375x812": {
+        "stages": 4,
+        "pinDistancePx": 1072
+      },
+      "390x844": {
+        "stages": 4,
+        "pinDistancePx": 1114
+      },
+      "390x758 resized": {
+        "sticky": true,
+        "svgRegistrationErrorPx": 0
+      },
+      "414x896": {
+        "stages": 4,
+        "pinDistancePx": 1183
+      },
+      "430x932": {
+        "stages": 4,
+        "pinDistancePx": 1230
+      }
+    },
+    "fallbacks": {
+      "reducedMotionStills": 4,
+      "noJavaScriptStills": 4,
+      "keyboardSkip": true,
+      "cdnIndependent": true,
+      "gsapFailureFallsBack": true,
+      "nativeTouch": true
+    }
+  },
+  "capturePlayback": {
+    "before": {
+      "width": 390,
+      "height": 844,
+      "duration": 10.92,
+      "decoded": [
+        1.1,
+        4,
+        8
+      ]
+    },
+    "after": {
+      "width": 390,
+      "height": 844,
+      "duration": 23.24,
+      "decoded": [
+        0.9,
+        4.3,
+        5.6,
+        9.3,
+        10.5,
+        13,
+        14.5,
+        17,
+        20.7,
+        22.3
+      ]
+    }
+  },
+  "dataPreservation": {
+    "database": true,
+    "postgresql_version": true,
+    "models": true,
+    "auth_sha256": true,
+    "media_sha256": true,
+    "migrations": true,
+    "products": 9,
+    "categories": 4,
+    "media_files": 25,
+    "active_superusers": 1
+  },
+  "visualPreservation": {
+    "approvedHeroArchive": {
+      "pixelIdentical": true,
+      "maxChannelDifference": 0,
+      "meanChannelDifference": 0.0
+    },
+    "phase062PreEditHero": {
+      "pixelIdentical": false,
+      "maxChannelDifference": 14,
+      "meanChannelDifference": 0.1137
+    },
+    "heroSourceMatchesHead": true,
+    "nonJourneyScreens": {
+      "menu/": {
+        "phase062Before": {
+          "pixelIdentical": false,
+          "maxChannelDifference": 11,
+          "meanChannelDifference": 0.0312
+        },
+        "phase061Archive": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        }
+      },
+      "menu/coffee/": {
+        "phase062Before": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        },
+        "phase061Archive": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        }
+      },
+      "product/iced-caramel-latte/": {
+        "phase062Before": {
+          "pixelIdentical": false,
+          "maxChannelDifference": 20,
+          "meanChannelDifference": 0.0419
+        },
+        "phase061Archive": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        }
+      },
+      "story/": {
+        "phase062Before": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        },
+        "phase061Archive": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        }
+      },
+      "gallery/": {
+        "phase062Before": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        },
+        "phase061Archive": {
+          "pixelIdentical": false,
+          "maxChannelDifference": 19,
+          "meanChannelDifference": 0.0237
+        }
+      },
+      "contact/": {
+        "phase062Before": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        },
+        "phase061Archive": {
+          "pixelIdentical": true,
+          "maxChannelDifference": 0,
+          "meanChannelDifference": 0.0
+        }
+      }
+    }
+  },
+  "django": {
+    "testsPassed": 28,
+    "systemCheckPassed": true,
+    "migrationChanges": false,
+    "postgresqlTestIsolation": true
+  }
+}

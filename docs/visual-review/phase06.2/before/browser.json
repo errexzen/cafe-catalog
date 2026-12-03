@@ -1,0 +1,51 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pinDistancePx": 1502,
+  "stageOpacities": {
+    "beans": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "beans-ground": [
+      0.5036,
+      0.4964,
+      0,
+      0
+    ],
+    "ground": [
+      0,
+      1,
+      0,
+      0
+    ],
+    "ground-brew": [
+      0,
+      0.4997,
+      0.5003,
+      0
+    ],
+    "brew": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "brew-serve": [
+      0,
+      0,
+      0.5036,
+      0.4964
+    ],
+    "serve": [
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}
